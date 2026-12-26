@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qidra</title>
+    <meta
+      name="description"
+      content="A simulator of data work in a relief kitchen. It shows which line of a paper register to read again before the report is sent. All data is invented."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- The words come from src/text.js: data-text names the text that belongs there. -->
+    <header class="top">
+      <div class="intro">
+        <h1><span lang="en">Qidra</span> <span class="ruqaa" lang="ar">قدرة</span></h1>
+        <p class="question" data-text="question"></p>
+        <p data-text="lead"></p>
+      </div>
+      <div class="tools">
+        <button type="button" id="language" data-text="other"></button>
+        <button type="button" id="another" data-text="newMonth"></button>
+        <label class="choice">
+          <span data-text="script"></span>
+          <select id="script">
+            <option value="eastern">١٢٣</option>
+            <option value="western">123</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <nav class="month" id="month"></nav>
+
+    <main>
+      <section class="desk">
+        <section class="card" aria-labelledby="fileTitle">
+          <h2 id="fileTitle" data-text="fileTitle"></h2>
+          <p class="note" data-text="fileNote"></p>
+          <div id="file"></div>
+          <div class="row">
+            <button type="button" id="mistype" data-text="mistype"></button>
+            <button type="button" id="undo" data-text="undo"></button>
+          </div>
+        </section>
+        <section class="card review" aria-labelledby="reviewTitle">
+          <h2 id="reviewTitle" data-text="reviewTitle"></h2>
+          <div id="review" aria-live="polite"></div>
+        </section>
+        <section class="paper" aria-labelledby="paperTitle">
+          <h2 id="paperTitle" data-text="paperTitle"></h2>
+          <p class="note" data-text="paperNote"></p>
+          <div id="paper" lang="ar" dir="rtl"></div>
+          <div id="compare"></div>
+        </section>
+      </section>
+
+      <section class="board" aria-labelledby="boardTitle">
+        <div class="boardhead">
+          <h2 id="boardTitle" data-text="dashboard"></h2>
+          <div class="switch" id="view" role="group" aria-labelledby="boardTitle"></div>
+        </div>
+        <div class="stats" id="stats"></div>
+
+        <section class="card" aria-labelledby="traysTitle">
+          <h3 id="traysTitle" data-text="traysTitle"></h3>
+          <div id="flow"></div>
+          <div class="row">
+            <label class="choice">
+              <span data-text="perFamily"></span>
+              <input id="perFamily" type="number" min="1" max="9" inputmode="numeric" />
+            </label>
+            <label class="choice">
+              <span data-text="perPot"></span>
+              <input id="perPot" type="number" min="5" max="60" inputmode="numeric" />
+            </label>
+          </div>
+          <div class="wide" id="camps"></div>
+        </section>
+
+        <section class="card" aria-labelledby="stockTitle">
+          <h3 id="stockTitle" data-text="stockTitle"></h3>
+          <p class="note" id="stockNote"></p>
+          <div class="wide" id="stock"></div>
+        </section>
+
+        <section class="card" aria-labelledby="monthTitle">
+          <h3 id="monthTitle" data-text="monthTitle"></h3>
+          <p class="note" data-text="monthNote"></p>
+          <div id="chart"></div>
+          <details>
+            <summary id="tableTitle" data-text="table"></summary>
+            <div class="wide" id="table" tabindex="0" role="region" aria-labelledby="tableTitle"></div>
+          </details>
+        </section>
+      </section>
+    </main>
+    <footer><p data-text="invented"></p></footer>
+    <div id="tip" class="tip" hidden></div>
+
+    <script src="src/world.js"></script>
+    <script src="src/slips.js"></script>
+    <script src="src/check.js"></script>
+    <script src="src/summary.js"></script>
+    <script src="src/text.js"></script>
+    <script src="src/dom.js"></script>
+    <script src="src/chart.js"></script>
+    <script src="src/desk.js"></script>
+    <script src="src/board.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
