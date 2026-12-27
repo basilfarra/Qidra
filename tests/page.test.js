@@ -54,6 +54,13 @@ test("the README quotes the printed reports", () => {
     assert.ok(known || ofForm, `${name}: ${a}, ${b}`);
   }
   assert.ok(compare.some((row) => row[0] === "had no loss behind them" && row[2] === "18%"));
+
+  // The short version near the top of the README.
+  const percent = (name, column) => parseInt(compare.find((row) => row[0] === name)[column], 10);
+  const short = read("README.md");
+  assert.ok(short.includes(`the right one on ${percent("Qidra", 2)} of 100 pages`));
+  const [store, road] = [1, 2].map((column) => percent("Qidra: ask the team", column));
+  assert.ok(short.includes(`in ${store} of 100 losses from the store and ${road} of 100 on the road`));
 });
 
 test("the example in the README is the day on which the page opens", () => {

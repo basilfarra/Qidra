@@ -2,7 +2,25 @@
 
 **Which line should I read again?**
 
-A relief kitchen writes its day on paper: the pots, the trays, the store, the camps. Somebody types the page into a file. Today the file says that 14,809 trays were filled, and 952 of them are in nobody's line. Two camps have only about half of their share:
+## The work behind it
+
+From October 2025 to August 2026 I was a MEAL & Data Management Assistant in a large relief kitchen in Gaza. MEAL stands for monitoring, evaluation, accountability and learning. It is the part of aid work that checks whether what was planned is what really happened.
+
+My part was the numbers. Every day I
+
+- typed the paper records into Excel: what was cooked, what was sent out and what was left in the store
+- compared them with the weekly meal plan, and worked out what the next day needed
+- checked the file before the report went out, and told the supervisors and the teams what did not agree
+
+When two numbers do not agree, there can be two very different reasons. One of them was typed wrongly, or food is really missing. In a spreadsheet both look the same. The first needs one more look at the paper. The second is a question for a team, because missing trays are meals that did not arrive.
+
+I built Qidra to tell the two apart.
+
+## One day, two differences
+
+Everything from here on is invented: the kitchen, the camps, the numbers and the losses.
+
+A page of the paper register was typed into a file. The file says that 14,809 trays were filled, and 952 of them are in nobody's line. Two camps have only about half of their share:
 
 | | tents | share of the trays | in the file |
 | --- | ---: | ---: | ---: |
@@ -17,9 +35,16 @@ Qidra does this for all 33 lines of a page, and it never sees the paper. **[Open
 
 ![The page of this day. Qidra marks Camp 7 and suggests 944. Once it is corrected, one question is left, for the distribution team. Then Camp 3 is typed as 357 instead of 537, and that line is marked at once.](docs/qidra.gif)
 
-It grew out of my own work. In 2025 and 2026 I typed the daily paper records of a large relief kitchen in Gaza into Excel. Everything here is invented: the kitchen, the camps, the numbers and the losses.
+The simulator follows the work described above: the page of the day, the trays for each camp, and the store against the weekly plan. Change any number and see whether it is caught. You can also **[copy a page yourself](https://basilfarra.github.io/Qidra/copy.html)** and see whether your own slips are found. The pages speak English and Arabic. They also work without internet: download the folder and open `index.html`.
 
-In the simulator you can change any number and see whether it is caught. You can also **[copy a page yourself](https://basilfarra.github.io/Qidra/copy.html)** and see whether your own slips are found. The pages speak English and Arabic. They also work without internet: download the folder and open `index.html`.
+## What it is good for
+
+- **Less reading.** A page has 33 lines. When a number was off by 5% or more, the first line that Qidra named was the right one on 96 of 100 pages.
+- **The right question.** When food was really missing, it asked the right team at once in 83 of 100 losses from the store and 95 of 100 on the road. The usual method of official statistics blames a number every time.
+- **A better paper form.** It shows which numbers a form has to keep, because they are the ones that catch mistakes.
+- **Other registers.** The checker takes the rules of a register and knows nothing about kitchens. One of the tests gives it a water point.
+
+The pages behind these numbers are invented, not real. The [results](#results) have the tests, and the [limits](#limits) say what is still unknown.
 
 ## How a page can check itself
 
@@ -47,7 +72,7 @@ On this day three of the four rules hold, so the pots, the trays filled and the 
 - **When a slip and a loss leave the same trace, the digits decide**, as they did for Camp 7 and Camp 10.
 - **Digits are confused as they look on the paper.** A register in ٠١٢٣٤٥٦٧٨٩ is typed as 0123456789, and there ٥ looks like 0 and ٦ looks like 7.
 
-[How the checker decides](docs/method.md) has the formulas and the numbers that were chosen by hand. The rules of the kitchen are in [`src/rules.js`](src/rules.js). The checker in [`src/check.js`](src/check.js) knows nothing about kitchens, and one of the tests uses it on a water point.
+[How the checker decides](docs/method.md) has the formulas and the numbers that were chosen by hand. The rules of the kitchen are in [`src/rules.js`](src/rules.js), apart from the checker in [`src/check.js`](src/check.js).
 
 ## Results
 
@@ -109,7 +134,9 @@ The first two rows are again the share of slips found in the first line. The las
 
 ## Where it comes from
 
-The question is older than the kitchen. In 2016, as an intern at the Municipality of Khan Younis, I validated and synchronised data between MySQL and Oracle: two records of the same thing that had to agree. In the kitchen it was a paper page and an Excel file. This project was built after both. It contains no file, form, figure or name from either place, and it was never used there.
+The question is older than the kitchen. In 2016, as an intern at the Municipality of Khan Younis, I validated and synchronised data between MySQL and Oracle: two records of the same thing that had to agree.
+
+Qidra was built after both jobs and was never used in either place. It contains none of their files, forms, records or names. Only the size of the kitchen follows my experience, and nothing here is a report about that kitchen.
 
 Two other projects of mine ask the same question of other records: a [complaints register](https://github.com/basilfarra/CFM-Data-Quality-Tracker) that is checked against its own dates and rules, and [ScholarForge](https://github.com/basilfarra/Scholar-Forge), which checks that the evidence for an application can be found in the CV.
 
