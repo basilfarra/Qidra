@@ -37,6 +37,24 @@ test("the page opens by double-click: no build step, no server, nothing from oth
   }
 });
 
+test("the README quotes the printed reports", () => {
+  const cells = (line) => line.trim().split(/ {2,}/);
+  const compare = read("experiments/compare.txt").split("\n").map(cells);
+  const form = read("experiments/form.txt").split("\n").map(cells);
+  const quoted = [
+    ...read("README.md")
+      .replaceAll("**", "")
+      .matchAll(/^\| ([^|]+) \| (\d+%) \| (\d+%) \|$/gm),
+  ].map((m) => m.slice(1));
+  assert.equal(quoted.length, 11);
+  for (const [name, a, b] of quoted) {
+    const known = compare.some((row) => row.join("|") === [name, a, b].join("|"));
+    const ofForm = form.some((row) => row[0] === name && row[1] === a && row[4] === b); // the whole page, without both
+    assert.ok(known || ofForm, `${name}: ${a}, ${b}`);
+  }
+  assert.ok(compare.some((row) => row[0] === "had no loss behind them" && row[2] === "18%"));
+});
+
 test("each mistake and each loss leaves the trace that the README shows", () => {
   const settings = { ...World.defaults(), seed: 4, events: false };
   const month = World.makeMonth(settings);
