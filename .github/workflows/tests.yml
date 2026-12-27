@@ -14,5 +14,7 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - name: The report is what the experiment prints
-        run: node experiments/compare.js | diff - experiments/compare.txt
+      - name: The two reports are what the experiments print
+        run: |
+          node experiments/compare.js | diff - experiments/compare.txt
+          node experiments/form.js | diff - experiments/form.txt

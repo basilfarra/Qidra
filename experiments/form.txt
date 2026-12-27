@@ -1,0 +1,20 @@
+WHAT SHOULD THE PAPER ASK FOR?
+
+                                         whole   without the  without what       without
+                                          page  trays filled       is left          both
+lines to write                              33            32            29            28
+
+one slip of 5% or more on a page (2000 pages)
+the first line read is the mistyped one
+  slips it knows                           97%           84%           92%           79%
+  slips counted in a study                 94%           88%           92%           86%
+the same with the usual method, fewest changes
+  slips Qidra knows                        91%           80%           86%           75%
+  slips counted in the study               93%           84%           89%           80%
+the right number is suggested
+  slips it knows                           92%           69%           85%           62%
+  slips counted in a study                 65%           27%           61%           23%
+
+real losses told as a question (200 months)
+  losses in the store                      85%           85%            0%            0%
+  losses on the road                       92%           76%           92%           76%
