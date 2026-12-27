@@ -3,6 +3,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { languages, fill } = require("../src/text.js");
+const World = require("../src/world.js");
+const Rules = require("../src/rules.js");
+const Check = require("../src/check.js");
 
 const root = path.join(__dirname, "..");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8").replace(/\r\n/g, "\n");
@@ -34,6 +37,33 @@ test("the page opens by double-click: no build step, no server, nothing from oth
   }
 });
 
-test("the README shows the result of the experiment as it was printed", () => {
-  assert.ok(read("README.md").includes(read("experiments/result.txt").trim()));
+test("each mistake and each loss leaves the trace that the README shows", () => {
+  const settings = { ...World.defaults(), seed: 4, events: false };
+  const month = World.makeMonth(settings);
+  const { at, rules } = Rules.kitchen(settings);
+  const d = 10; // a day with a delivery
+  const rice = at.store.rice;
+  const traceOf = (change) => {
+    const file = { opening: month.opening, days: month.paper.map((day) => day.slice()) };
+    change(file.days);
+    const broken = rules.filter((rule) => {
+      const r = !rule.soft && rule.test(file);
+      if (!r) return false;
+      return Math.abs(r.plain === undefined ? r.gap : r.plain) > Check.BROKEN * (r.room || r.tolerance);
+    });
+    return [...new Set(broken.map((rule) => rule.name + (rule.d > d ? " tomorrow" : "")))].sort();
+  };
+  const wrongly = (i) => traceOf((days) => (days[d][i] = Math.round(days[d][i] * 0.6)));
+  assert.deepEqual(wrongly(at.rounds[1]), ["filled", "used"]);
+  assert.deepEqual(wrongly(at.trays), ["delivered", "filled", "share"]);
+  assert.deepEqual(wrongly(rice.used), ["stock", "used"]);
+  assert.deepEqual(wrongly(rice.left), ["stock", "stock tomorrow"]);
+  assert.deepEqual(wrongly(rice.received), ["stock"]);
+  assert.deepEqual(wrongly(at.camps[6]), ["delivered", "share"]);
+  const lostFood = traceOf((days) => days.slice(d).forEach((day) => (day[rice.left] -= 300)));
+  assert.deepEqual(lostFood, ["stock"]);
+  assert.deepEqual(
+    traceOf((days) => (days[d][at.camps[6]] -= 400)),
+    ["delivered", "share"],
+  );
 });

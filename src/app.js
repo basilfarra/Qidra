@@ -2,12 +2,13 @@
 (function () {
   const World = self.QidraWorld;
   const Slips = self.QidraSlips;
+  const Rules = self.QidraRules;
   const Check = self.QidraCheck;
   const Summary = self.QidraSummary;
   const Desk = self.QidraDesk;
   const Board = self.QidraBoard;
   const { languages, fill } = self.QidraText;
-  const { el, show, button, number } = self.QidraDom;
+  const { el, show, button, number, copyText } = self.QidraDom;
 
   const $ = (id) => document.getElementById(id);
   const key = (d, i) => d + ":" + i;
@@ -26,6 +27,7 @@
     trusted: new Set(), // lines that were read again and found correct
     mine: new Set(), // lines that the person has changed
   };
+  let register; // the lines of a page and the rules they must follow
   let at; // where each number sits on a page
   let month; // the paper register
   let copied; // the file as it was first typed
@@ -37,7 +39,8 @@
 
   /** A new month is lived, written on paper and typed into the file. */
   function liveMonth() {
-    at = World.layout(state.settings);
+    register = Rules.kitchen(state.settings);
+    at = register.at;
     month = World.makeMonth(state.settings);
     copied = Slips.typeOut(month, at.lines, { rng: World.random(state.settings.seed + 5000), script: state.script });
     undoChanges();
@@ -51,7 +54,7 @@
   }
 
   function check() {
-    result = Check.check(state.settings, file, { script: state.script, trusted: state.trusted });
+    result = Check.check(register, file, { script: state.script, trusted: state.trusted });
   }
 
   function change(i, value) {
@@ -78,7 +81,7 @@
     for (let tries = 0; tries < 200; tries++) {
       const i = rng.integer(0, at.size - 1);
       if (paper[i] < 30 || file.days[state.day][i] !== paper[i]) continue;
-      const about = { rng, script: state.script, above: i > 0 ? paper[i - 1] : null, unit: at.lines[i].unit };
+      const about = { rng, script: state.script, ...Slips.around(paper, at.lines[i]) };
       const slip = Slips.make(rng.pick(kinds), paper[i], about);
       if (slip && Math.abs(slip.typed - paper[i]) > 0.03 * paper[i]) return change(i, slip.typed);
     }
@@ -110,6 +113,7 @@
     toggleCompare: () => {
       state.compare = !state.compare;
       Desk.drawPaper(today());
+      Desk.drawCompare(today());
     },
   });
 
@@ -148,20 +152,6 @@
     setTimeout(() => (pressed.textContent = t.copy), 1500);
   }
 
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // Browsers refuse the clipboard to a page that was opened by double-click.
-      const area = el("textarea", { style: "position:fixed;opacity:0" });
-      area.value = text;
-      document.body.append(area);
-      area.select();
-      document.execCommand("copy");
-      area.remove();
-    }
-  }
-
   // ------------------------------------------------------------- drawing
 
   /** After a number was changed. */
@@ -171,6 +161,7 @@
     Desk.markFile(day);
     Desk.drawReview(day);
     Desk.drawPaper(day);
+    Desk.drawCompare(day);
     $("undo").hidden = state.mine.size + state.trusted.size === 0;
     Board.draw(now());
   }

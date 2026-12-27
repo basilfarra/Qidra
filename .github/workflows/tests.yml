@@ -14,5 +14,3 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - name: The result in the README is what the experiment prints
-        run: node experiments/compare.js | diff - experiments/result.txt

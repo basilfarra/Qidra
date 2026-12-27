@@ -70,11 +70,14 @@
     return next;
   }
 
-  /** Where each number sits in a day, and what it is called. */
+  /**
+   * Where each number sits in a day, and what it is called. On the paper the camps
+   * stand in two columns, and `above` is the line whose number is right above.
+   */
   function layout(settings) {
     const lines = [];
     const add = (page, name, column, unit, team) =>
-      lines.push({ index: lines.length, page, name, column, unit, team }) - 1;
+      lines.push({ index: lines.length, page, name, column, unit, team, above: null }) - 1;
     const rounds = [1, 2, 3].map((n) => add("kitchen", "round" + n, "pots", "pots", "kitchen"));
     const trays = add("kitchen", "trays", "trays", "trays", "kitchen");
     const store = {};
@@ -88,7 +91,17 @@
     }
     const camps = settings.camps.map((_, i) => add("camps", i + 1, "trays", "trays", "distribution"));
     const kept = add("camps", "kept", "trays", "trays", "distribution");
-    return { lines, rounds, trays, store, camps, kept, size: lines.length };
+
+    const half = Math.ceil(camps.length / 2);
+    const columns = [
+      [rounds[0], rounds[2]],
+      [rounds[1], trays],
+      ...["received", "used", "left"].map((column) => ITEMS.map((item) => store[item][column])),
+      [...camps.slice(0, half), kept],
+      camps.slice(half),
+    ];
+    for (const column of columns) column.forEach((i, n) => (lines[i].above = n > 0 ? column[n - 1] : null));
+    return { lines, rounds, trays, store, camps, half, kept, size: lines.length };
   }
 
   const planFor = (settings, day) => settings.plan[day % settings.plan.length];

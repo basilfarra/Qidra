@@ -28,5 +28,19 @@
   const button = (text, onclick, attributes = {}) => el("button", { type: "button", onclick, ...attributes }, text);
   const number = (value) => Math.round(value).toLocaleString("en-US");
 
-  root.QidraDom = { el, svg, show, button, number };
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Browsers refuse the clipboard to a page that was opened by double-click.
+      const area = el("textarea", { style: "position:fixed;opacity:0" });
+      area.value = text;
+      document.body.append(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+  }
+
+  root.QidraDom = { el, svg, show, button, number, copyText };
 })(self);

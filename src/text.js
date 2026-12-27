@@ -8,7 +8,7 @@
     pause: ",",
     other: "العربية",
     question: "Which line should I read again?",
-    lead: "A month of numbers from a relief kitchen, copied by hand from a paper register into a file. Some were copied wrongly. Some losses are real. Qidra tells them apart.",
+    lead: "A month of numbers from a relief kitchen, copied by hand from a paper register into a file. Some were copied wrongly, and some losses are real. Which is which?",
     invented: "Every number and every camp on this page is invented.",
     newMonth: "Another month",
     script: "Register written in",
@@ -73,12 +73,14 @@
       doubled: "One digit was typed twice.",
       sacks: "Sacks were typed instead of kilograms.",
       lineabove: "This is the number of the line above.",
-      wrong: "No common slip explains it, but it cannot be right.",
+      wrong: "No common slip explains it, but the other numbers rule it out.",
       blank: "",
     },
     ask: { kitchen: "Ask the kitchen", store: "Ask the store", distribution: "Ask the distribution team" },
-    noSlip: "No common typing slip explains this. If the paper says the same, it may be a real loss.",
-    noSlipMore: "No common typing slip explains this. If the paper says the same, something was not written down.",
+    noSlip:
+      "No common typing slip explains this. Read the marked lines first. If the paper says the same, it may be a real loss.",
+    noSlipMore:
+      "No common typing slip explains this. Read the marked lines first. If the paper says the same, something was not written down.",
     gap: {
       deliveredLess: "{n} trays are in nobody's line.",
       deliveredMore: "{n} more trays were delivered than filled.",
@@ -156,7 +158,7 @@
     pause: "،",
     other: "English",
     question: "أي سطر أقرأه مرة ثانية؟",
-    lead: "شهر من أرقام مطبخ إغاثي، نُقلت باليد من سجل ورقي إلى ملف. بعضها نُقل خطأً، وبعض الخسائر حقيقي. قدرة تفرّق بينهما.",
+    lead: "شهر من أرقام مطبخ إغاثي، نُقلت باليد من سجل ورقي إلى ملف. بعضها نُقل خطأً، وبعض الخسائر حقيقي. كيف نفرّق بينهما؟",
     invented: "كل الأرقام والمخيمات في هذه الصفحة مخترعة.",
     newMonth: "شهر آخر",
     script: "السجل مكتوب بأرقام",
@@ -221,12 +223,14 @@
       doubled: "كُتب رقم مرتين.",
       sacks: "كُتب عدد الأكياس بدلاً من الكيلوغرامات.",
       lineabove: "هذا رقم السطر الذي فوقه.",
-      wrong: "لا يفسّره خطأ كتابة شائع، لكنه لا يمكن أن يكون صحيحاً.",
+      wrong: "لا يفسّره خطأ كتابة شائع، لكن بقية الأرقام تنفيه.",
       blank: "",
     },
     ask: { kitchen: "اسأل المطبخ", store: "اسأل المخزن", distribution: "اسأل فريق التوزيع" },
-    noSlip: "لا يفسّر ذلك خطأ كتابة شائع. إذا كان الورق يقول الشيء نفسه فقد تكون الخسارة حقيقية.",
-    noSlipMore: "لا يفسّر ذلك خطأ كتابة شائع. إذا كان الورق يقول الشيء نفسه فهناك شيء لم يُكتب.",
+    noSlip:
+      "لا يفسّر ذلك خطأ كتابة شائع. اقرأ الأسطر المعلّمة أولاً، فإذا كان الورق يقول الشيء نفسه فقد تكون الخسارة حقيقية.",
+    noSlipMore:
+      "لا يفسّر ذلك خطأ كتابة شائع. اقرأ الأسطر المعلّمة أولاً، فإذا كان الورق يقول الشيء نفسه فهناك شيء لم يُكتب.",
     gap: {
       deliveredLess: "صواني غير مكتوبة عند أي مخيم: {n}.",
       deliveredMore: "الموزّع أكثر من المعبأ بمقدار {n} صينية.",

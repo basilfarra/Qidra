@@ -100,21 +100,27 @@
     return [...found.values()];
   }
 
-  /** Copies the paper register into a file, with a slip here and there. */
-  function typeOut(month, lines, { rng, rate = 0.012, script = "eastern" }) {
-    const names = Object.keys(KINDS);
-    const all = names.reduce((sum, kind) => sum + KINDS[kind], 0);
-    const pick = () => {
-      let x = rng() * all;
-      return names.find((kind) => (x -= KINDS[kind]) < 0) || names[0];
-    };
+  /** What make() needs to know about one line of a page. */
+  const around = (page, line) => ({ above: line.above === null ? null : page[line.above], unit: line.unit });
+
+  /** Picks a kind of slip in the shares given by `kinds`. */
+  function pickKind(kinds, rng) {
+    let x = rng() * Object.values(kinds).reduce((sum, share) => sum + share, 0);
+    return Object.keys(kinds).find((kind) => (x -= kinds[kind]) < 0) || Object.keys(kinds)[0];
+  }
+
+  /**
+   * Copies the paper register into a file, with a slip here and there. The typist makes
+   * the slips of this file, unless another one is given.
+   */
+  function typeOut(month, lines, { rng, rate = 0.012, script = "eastern", typist = { KINDS, make } }) {
     const slips = [];
     const days = month.paper.map((paper, d) => {
       const typed = paper.slice();
       paper.forEach((value, i) => {
         if (rng() >= rate || value === 0) return;
-        const kind = pick();
-        const slip = make(kind, value, { rng, script, above: i > 0 ? paper[i - 1] : null, unit: lines[i].unit });
+        const kind = pickKind(typist.KINDS, rng);
+        const slip = typist.make(kind, value, { rng, script, ...around(paper, lines[i]) });
         if (!slip || slip.typed === value) return;
         typed[i] = slip.typed;
         slips.push({ d, i, kind, value, typed: slip.typed });
@@ -124,5 +130,5 @@
     return { opening: { ...month.opening }, days, slips };
   }
 
-  return { KINDS, LOOKS_LIKE, SACK, make, undo, typeOut };
+  return { KINDS, NEAR_KEY, make, undo, around, pickKind, typeOut };
 });

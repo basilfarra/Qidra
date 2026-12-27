@@ -21,19 +21,9 @@
     return name === "trays" ? t.filled : fill(t.round, { n: name.slice(5) });
   }
 
-  /** The lines that a gap is about. */
-  function linesOf(at, gap) {
-    if (gap.rule === "stock") return [at.store[gap.item].left];
-    if (gap.rule === "used") return [at.store[gap.item].used];
-    if (gap.rule === "filled") return [at.trays];
-    return gap.camps.map((camp) => at.camps[camp]);
-  }
-
   /** The camps two by two, as they stand on the page: 1 beside 9, 2 beside 10, ... */
-  function campPairs(at) {
-    const half = Math.ceil(at.camps.length / 2);
-    return at.camps.slice(0, half).map((i, r) => (r + half < at.camps.length ? [i, at.camps[r + half]] : [i]));
-  }
+  const campPairs = ({ camps, half }) =>
+    camps.slice(0, half).map((i, r) => (r + half < camps.length ? [i, camps[r + half]] : [i]));
 
   // ------------------------------------------------------------- the typed file
 
@@ -46,7 +36,7 @@
     const cell = (i) => {
       const oninput = (event) => {
         const digits = western(event.target.value).replace(/\D/g, "").slice(0, 7);
-        change(i, digits === "" ? null : Number(digits));
+        change(i, digits === "" ? null : Number(digits), event);
       };
       const about = { "aria-label": lineName(day, i), "data-line": i };
       const input = el("input", { type: "text", inputmode: "numeric", autocomplete: "off", ...about, oninput });
@@ -84,9 +74,10 @@
   }
 
   /** Puts the numbers and the red pencil on the sheet, without disturbing the cell that is being typed in. */
-  function markFile({ at, typed, slips, gaps, isMine }) {
+  function markFile({ typed, slips, gaps, isMine }) {
     const read = new Set(slips.map((s) => s.i));
-    const ask = new Set(gaps.flatMap((gap) => linesOf(at, gap)));
+    const ask = new Set(gaps.flatMap((gap) => gap.lines));
+    const behind = new Set(gaps.flatMap((gap) => gap.behind));
     for (const input of document.querySelectorAll("#file input")) {
       const i = Number(input.dataset.line);
       const text = typed[i] === null ? "" : String(typed[i]);
@@ -94,6 +85,7 @@
       const marks = input.parentElement.classList;
       marks.toggle("read", read.has(i));
       marks.toggle("ask", ask.has(i) && !read.has(i));
+      marks.toggle("behind", behind.has(i) && !ask.has(i) && !read.has(i));
       marks.toggle("mine", isMine(i));
     }
   }
@@ -126,13 +118,14 @@
     );
   }
 
-  function gapText({ t, number }, gap) {
-    const camps = gap.camps.map((camp) => String(camp + 1));
+  function gapText({ at, t, number }, gap) {
+    const names = gap.lines.map((i) => at.lines[i].name);
+    const camps = names.slice();
     const last = camps.pop();
     const values = {
       n: number(Math.abs(gap.gap)),
-      item: gap.item && t.inText[gap.item],
-      unit: gap.item === "oil" ? t.litres : t.kg,
+      item: t.inText[names[0]],
+      unit: names[0] === "oil" ? t.litres : t.kg,
       camp: last,
       camps: camps.join(t.comma) + t.and + last,
     };
@@ -179,10 +172,10 @@
 
   /** The register is always in Arabic. Only its digits can be changed. */
   function drawPaper(day) {
-    const { at, t, paper, typed, slips, gaps, script, compare, toggleCompare } = day;
+    const { at, paper, typed, slips, gaps, script, compare } = day;
     const w = languages.ar;
     const read = new Set(slips.map((s) => s.i));
-    const ask = new Set(gaps.flatMap((gap) => linesOf(at, gap)));
+    const ask = new Set(gaps.flatMap((gap) => [...gap.lines, ...gap.behind]));
     const differ = new Set(compare ? at.lines.map((line) => line.index).filter((i) => paper[i] !== typed[i]) : []);
 
     const word = (text) => el("span", {}, eastern(text));
@@ -209,13 +202,18 @@
       line("p2", word("محفوظ"), num(at.kept)),
       el("div", { class: "blank" }),
     );
-    const found = [...differ].filter((i) => read.has(i)).length;
+  }
+
+  /** The button under the paper that shows which numbers of the file differ from it. */
+  function drawCompare({ t, paper, typed, slips, compare, toggleCompare }) {
+    const differ = typed.map((_, i) => i).filter((i) => paper[i] !== typed[i]);
+    const found = differ.filter((i) => slips.some((s) => s.i === i)).length;
     show(
       "compare",
       button(t.compare, toggleCompare, { "aria-pressed": String(compare) }),
-      compare ? el("p", {}, fill(t.compared, { n: differ.size, found })) : null,
+      compare ? el("p", {}, fill(t.compared, { n: differ.length, found })) : null,
     );
   }
 
-  root.QidraDesk = { drawFile, markFile, drawReview, drawPaper };
+  root.QidraDesk = { lineName, drawFile, markFile, drawReview, drawPaper, drawCompare };
 })(self);
