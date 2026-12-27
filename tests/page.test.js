@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { languages, fill } = require("../src/text.js");
 const World = require("../src/world.js");
+const Slips = require("../src/slips.js");
 const Rules = require("../src/rules.js");
 const Check = require("../src/check.js");
 
@@ -53,6 +54,64 @@ test("the README quotes the printed reports", () => {
     assert.ok(known || ofForm, `${name}: ${a}, ${b}`);
   }
   assert.ok(compare.some((row) => row[0] === "had no loss behind them" && row[2] === "18%"));
+});
+
+test("the example in the README is the day on which the page opens", () => {
+  const readme = read("README.md");
+  const app = read("src/app.js");
+  const seed = Number(app.match(/seed: (\d+)/)[1]);
+  const d = Number(app.match(/day: (\d+)/)[1]);
+  const settings = { ...World.defaults(), seed };
+  const register = Rules.kitchen(settings);
+  const { at } = register;
+  const month = World.makeMonth(settings);
+  const file = Slips.typeOut(month, at.lines, { rng: World.random(seed + 5000) });
+  const page = file.days[d];
+  const n = (number) => number.toLocaleString("en-US");
+  const add = (lines) => lines.reduce((sum, i) => sum + page[i], 0);
+
+  const trays = page[at.trays];
+  const received = add([...at.camps, at.kept]);
+  const pots = add(at.rounds);
+  const { used, left } = at.store.rice;
+  for (const text of [
+    `${n(trays)} trays were filled, and ${trays - received} of them are in nobody's line`,
+    `${pots} pots make about ${n(pots * settings.traysPerPot)} trays, and ${n(trays)} were filled`,
+    `about ${n(pots * 4)} kg of rice, and ${n(page[used])} kg were used`,
+    `${n(file.days[d - 1][left])} kg less ${n(page[used])} kg leave ${n(page[left])} kg`,
+    `add up to ${n(received)}: ${trays - received} trays are missing`,
+  ])
+    assert.ok(readme.includes(text), text);
+
+  const shares = World.shareTrays(settings, trays - World.TRAYS_KEPT);
+  const rows = [...readme.matchAll(/^\| Camp (\d+) \| (\d+) \| about ([\d,]+) \| (\d+) \|$/gm)];
+  assert.equal(rows.length, 2);
+  for (const [, camp, tents, share, typed] of rows) {
+    assert.equal(settings.camps[camp - 1], Number(tents));
+    assert.ok(Math.abs(shares[camp - 1] - Number(share.replace(",", ""))) < 5, `the share of Camp ${camp}`);
+    assert.equal(page[at.camps[camp - 1]], Number(typed));
+  }
+
+  // Camp 7 is a slip, and Camp 10 is a loss: no slip leads from its share to its number.
+  const [seven, ten] = [at.camps[6], at.camps[9]];
+  const { slips, gaps } = Check.check(register, file);
+  assert.deepEqual(
+    slips.filter((s) => s.d === d).map(({ i, typed, value, kind }) => ({ i, typed, value, kind })),
+    [{ i: seven, typed: 494, value: 944, kind: "swapped" }],
+  );
+  assert.deepEqual(
+    gaps.filter((g) => g.d === d).map(({ team, lines }) => ({ team, lines })),
+    [{ team: "distribution", lines: [ten] }],
+  );
+  assert.equal(month.paper[d][seven], 944);
+  assert.equal(month.paper[d][ten], 612);
+  assert.deepEqual(
+    month.events.filter((e) => e.day === d).map((e) => e.camp),
+    [9],
+  );
+  const meant = Slips.undo(612, Slips.around(page, at.lines[ten]));
+  assert.ok(meant.length > 20);
+  assert.ok(meant.every(({ value }) => Math.abs(value - shares[9]) > 100));
 });
 
 test("each mistake and each loss leaves the trace that the README shows", () => {

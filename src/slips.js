@@ -3,7 +3,7 @@
  *
  * make(kind, value, ...) types a number wrongly. undo(typed, ...) goes the other
  * way: it lists the numbers the person may have meant, with how likely each is.
- * Where the kinds come from is in the README. The look-alike digits cover a
+ * docs/method.md explains how the kinds are used. The look-alike digits cover a
  * register written in ٠١٢٣٤٥٦٧٨٩ and typed as 0123456789.
  */
 (function (root, make) {
@@ -30,7 +30,7 @@
   };
   const SACK = 25;
 
-  // Share of each kind. Assumed, not measured: see "What this does not show" in the README.
+  // Share of each kind. Assumed, not measured: see "Limits" in the README.
   const KINDS = {
     swapped: 0.22,
     lookalike: 0.2,
