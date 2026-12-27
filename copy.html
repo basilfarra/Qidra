@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qidra: copy a page yourself</title>
+    <meta
+      name="description"
+      content="Copy a page of an invented paper register and see which numbers you mistyped, and whether the checker finds them without seeing the paper."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- The words come from src/text.js: data-text names the text that belongs there. -->
+    <header class="top">
+      <div class="intro">
+        <h1><span lang="en">Qidra</span> <span class="ruqaa" lang="ar">قدرة</span></h1>
+        <p class="question" data-text="open"></p>
+        <p data-text="lead"></p>
+      </div>
+      <div class="tools">
+        <button type="button" id="language"></button>
+        <a class="button" id="back" href="index.html" data-text="back"></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="card narrow" id="intro">
+        <div class="ask">
+          <label for="pages" data-text="count"></label>
+          <select id="pages">
+            <option>2</option>
+            <option>4</option>
+            <option>10</option>
+          </select>
+          <label for="writes" data-text="writes"></label>
+          <select id="writes">
+            <option value=""></option>
+            <option value="eastern">١٢٣</option>
+            <option value="western">123</option>
+            <option value="both" data-text="both"></option>
+          </select>
+          <label for="copies" data-text="copies"></label>
+          <select id="copies">
+            <option value=""></option>
+            <option value="often" data-text="often"></option>
+            <option value="sometimes" data-text="sometimes"></option>
+            <option value="rarely" data-text="rarely"></option>
+          </select>
+        </div>
+        <p data-text="rule"></p>
+        <p class="note" data-text="private"></p>
+        <div class="row">
+          <button type="button" class="main" id="start" data-text="start"></button>
+          <button type="button" id="continue" hidden></button>
+        </div>
+      </section>
+
+      <section id="work" hidden>
+        <p class="progress" id="progress" aria-live="polite"></p>
+        <div class="desk two">
+          <section class="card" aria-labelledby="sheetTitle">
+            <h2 id="sheetTitle" data-text="sheet"></h2>
+            <p class="note" data-text="sheetNote"></p>
+            <div id="file"></div>
+            <div class="row">
+              <button type="button" class="main" id="finish" data-text="finish"></button>
+              <span class="note" id="empty"></span>
+            </div>
+          </section>
+          <section class="paper" aria-labelledby="paperTitle">
+            <h2 id="paperTitle" data-text="paperTitle"></h2>
+            <p class="note" data-text="paperNote"></p>
+            <div id="paper" lang="ar" dir="rtl"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="card" id="result" aria-labelledby="resultTitle" hidden>
+        <h2 id="resultTitle" data-text="result"></h2>
+        <div id="found"></div>
+        <div class="row">
+          <button type="button" class="main" id="save" data-text="save"></button>
+          <button type="button" id="copy" data-text="copy"></button>
+          <button type="button" id="again" data-text="again"></button>
+        </div>
+      </section>
+    </main>
+    <footer><p data-text="invented"></p></footer>
+
+    <script src="src/world.js"></script>
+    <script src="src/slips.js"></script>
+    <script src="src/rules.js"></script>
+    <script src="src/check.js"></script>
+    <script src="src/copies.js"></script>
+    <script src="src/text.js"></script>
+    <script src="src/dom.js"></script>
+    <script src="src/desk.js"></script>
+    <script src="src/copy.js"></script>
+  </body>
+</html>

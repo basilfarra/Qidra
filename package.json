@@ -1,13 +1,14 @@
 {
   "name": "qidra",
   "version": "1.0.0",
-  "description": "Which line of a paper register should be read again before the report is sent? A simulator of data work in a relief kitchen, on invented data.",
+  "description": "Which line of a paper register should be read again before the report is sent? A checker, a simulator and an experiment, on invented data.",
   "license": "MIT",
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.js",
     "compare": "node experiments/compare.js",
-    "form": "node experiments/form.js"
+    "form": "node experiments/form.js",
+    "copies": "node experiments/copies.js"
   },
   "engines": {
     "node": ">=20"

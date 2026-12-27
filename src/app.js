@@ -173,6 +173,8 @@
     document.documentElement.dir = t.dir;
     for (const node of document.querySelectorAll("[data-text]")) node.textContent = t[node.dataset.text];
     $("language").lang = t.dir === "rtl" ? "en" : "ar";
+    $("copyPage").textContent = t.copying.open;
+    $("copyPage").href = "copy.html#" + state.lang;
     $("perFamily").value = state.settings.traysPerFamily;
     $("perPot").value = state.settings.traysPerPot;
     drawViews();

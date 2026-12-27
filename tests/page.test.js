@@ -24,7 +24,7 @@ test("the two languages say the same things", () => {
 });
 
 test("the page opens by double-click: no build step, no server, nothing from other sites", () => {
-  const html = read("index.html");
+  const html = read("index.html") + read("copy.html");
   const css = read("styles.css");
   assert.doesNotMatch(html, /type="module"/);
   const files = [...html.matchAll(/(?:src|href)="([^"]+)"/g), ...css.matchAll(/url\("(?!data:)([^"]+)"\)/g)].map(
