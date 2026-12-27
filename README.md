@@ -13,13 +13,13 @@ One of these two numbers was typed wrongly. The other one is right, and the tray
 
 **Camp 7.** 494 is 944 with two digits changed places, and 944 is its share. No common slip turns a number near 1,120 into 612. So Camp 10 is not a line to correct. It is a question for the distribution team.
 
-Qidra does this for all 33 lines of a page, and it never sees the paper.
+Qidra does this for all 33 lines of a page, and it never sees the paper. **[Open the simulator](https://basilfarra.github.io/Qidra/)**, which starts on this day.
 
 ![The page of this day. Qidra marks Camp 7 and suggests 944. Once it is corrected, one question is left, for the distribution team. Then Camp 3 is typed as 357 instead of 537, and that line is marked at once.](docs/qidra.gif)
 
 It grew out of my own work. In 2025 and 2026 I typed the daily paper records of a large relief kitchen in Gaza into Excel. Everything here is invented: the kitchen, the camps, the numbers and the losses.
 
-**Try it.** Download the folder and open `index.html`, the simulator, or `copy.html`, where you copy a page yourself and see whether your own slips are found. There is nothing to install and no internet is needed. The pages speak English and Arabic.
+In the simulator you can change any number and see whether it is caught. You can also **[copy a page yourself](https://basilfarra.github.io/Qidra/copy.html)** and see whether your own slips are found. The pages speak English and Arabic. They also work without internet: download the folder and open `index.html`.
 
 ## How a page can check itself
 
@@ -103,7 +103,7 @@ The first two rows are again the share of slips found in the first line. The las
 ## Limits
 
 - No real register was used, and no organisation has used the checker. The months and their losses are invented, and so are the tolerances of the rules.
-- I found no measurement of how people mistype a register written in ٠١٢٣. The study behind the harder test used numbers that people remembered or heard. `copy.html` is made to measure this, and [the plan](docs/study.md) says how. It has not been carried out.
+- I found no measurement of how people mistype a register written in ٠١٢٣. The study behind the harder test used numbers that people remembered or heard. [The copying page](https://basilfarra.github.io/Qidra/copy.html) is made to measure this, and [the plan](docs/study.md) says how. It has not been carried out.
 - Very small slips stay hidden. A camp typed as 296 trays instead of 295 breaks no rule.
 - In whole months with the slips of the study, 18% of its questions about a loss had a slip behind them. The page therefore says to read the marked lines first.
 
