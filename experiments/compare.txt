@@ -1,0 +1,53 @@
+                                                 slips it    slips counted
+                                                    knows       in a study
+
+1. ONE SLIP ON A PAGE OF 33 LINES
+pages with a slip of 5% or more                      1978             2363
+the first line read is the mistyped one
+  from top to bottom                                   4%               4%
+  balance rules (Scholtus)                            56%              43%
+  formula alerts, all rules                           64%              71%
+  fewest changes (Fellegi, Holt)                      93%              95%
+  Qidra                                               98%              96%
+  Qidra, kitchen twice as irregular                   98%              93%
+lines read on average until it is found
+  from top to bottom                                 17.5             18.0
+  balance rules (Scholtus)                            3.0              4.2
+  formula alerts, all rules                           2.5              2.1
+  fewest changes (Fellegi, Holt)                      1.5              1.5
+  Qidra                                               1.4              1.6
+the right number is suggested
+  balance rules (Scholtus)                            49%              33%
+  Qidra                                               91%              63%
+
+pages with any slip, however small                   3000             3000
+the first line read is the mistyped one
+  formula alerts, all rules                           46%              59%
+  fewest changes (Fellegi, Holt)                      67%              78%
+  Qidra                                               76%              81%
+
+2. ONE REAL LOSS ON A PAGE, EVERY NUMBER TYPED CORRECTLY
+                                                food lost       trays lost
+                                           from the store      on the road
+pages with one loss                                   591              769
+what is said first
+  fewest changes: a number is wrong                  100%             100%
+  Qidra: read a line again                            15%               4%
+  Qidra: ask the team                                 83%              95%
+after one line was read again
+  Qidra: ask the team                                 97%              99%
+
+3. WHOLE MONTHS WITH SLIPS AND REAL LOSSES (300 months)
+slips of 5% or more                                  1747             1997
+  pointed at                                          94%              82%
+  turned into a question                               2%              11%
+lines pointed at                                     2061             1983
+  had been typed correctly                             9%              12%
+real losses                                          1525             1525
+  told as a question                                  89%              90%
+questions asked                                      1398             1672
+  had no loss behind them                              2%              18%
+
+4. WHOLE MONTHS WITHOUT EITHER (300 months, 8400 pages)
+lines pointed at                                        0
+questions asked                                         0
