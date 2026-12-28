@@ -22,6 +22,7 @@
   const MOST_PER_RULE = 12; // one broken rule cannot prove more than this
   const SURE = 1; // log odds from which a slip is reported
   const BROKEN = 4; // a rule is broken beyond this many tolerances
+  const NEAREST = 3; // lines to read again when a difference belongs to no line
 
   /** How strongly a rule speaks against the file. */
   function cost(rule, file) {
@@ -41,6 +42,9 @@
     return { count: list.length, never: list.some(({ rule, r }) => rule.never && r.gap > 0) };
   }
 
+  /** Rounds to whole numbers, or to the decimals of the table. */
+  const rounded = (x, { unit = 1 }) => Number((Math.round(x / unit) * unit).toFixed(6));
+
   /** Tries `value` in place of one number and returns what `measure` says about it. */
   function trying(file, d, i, value, measure) {
     const typed = file.days[d][i];
@@ -51,7 +55,7 @@
   }
 
   /** The values that would satisfy each rule exactly, for a number that looks wrong or is missing. */
-  function implied(rules, file, d, i) {
+  function implied({ at, rulesOf }, file, d, i, rules = rulesOf(d, i)) {
     const from = file.days[d][i] || 0;
     const gapAt = (rule, value) => {
       const r = trying(file, d, i, value, () => rule.test(file));
@@ -62,17 +66,23 @@
       const a = gapAt(rule, from);
       const b = gapAt(rule, from + 1000);
       if (a === null || b === null || a === b) continue;
-      const value = Math.round(from - (a * 1000) / (b - a));
+      const value = rounded(from - (a * 1000) / (b - a), at);
       if (value >= 0) values.push(value);
     }
     return values;
   }
 
   /** What an empty line should hold, as far as the other numbers tell. */
-  function estimate(rules, file, d, i) {
-    const against = (value) => trying(file, d, i, value, () => total(rules, file));
-    const values = implied(rules, file, d, i).sort((a, b) => against(a) - against(b));
+  function estimate(register, file, d, i) {
+    const against = (value) => trying(file, d, i, value, () => total(register.rulesOf(d, i), file));
+    const values = implied(register, file, d, i).sort((a, b) => against(a) - against(b));
     return { d, i, typed: null, kind: "blank", value: values.length ? values[0] : null, belief: Infinity };
+  }
+
+  /** The number that stands above on the paper: in another line of the page, or in the row before. */
+  function numberAbove({ at }, file, d, i) {
+    if (at.table) return d > 0 ? file.days[d - 1][i] : null;
+    return at.lines[i].above === null ? null : file.days[d][at.lines[i].above];
   }
 
   /** The best explanation for one number: a slip undone, or no slip at all. */
@@ -87,12 +97,14 @@
       const belief = before - after + Math.log((SLIP_RATE * chance) / (1 - SLIP_RATE));
       if (!best || belief > best.belief) best = { d, i, typed, kind, value, belief };
     };
-    for (const c of Slips.undo(typed, { script, unit: register.at.lines[i].unit })) weigh(c.value, c.kind, c.chance);
+    // In a plain table a zero mostly says that nothing happened. It is not read as a slip.
+    const nothing = Boolean(register.at.table) && typed === 0;
+    const slips = nothing ? [] : Slips.undo(typed, { script, unit: register.at.lines[i].unit });
+    for (const c of slips) weigh(c.value, c.kind, c.chance);
 
     const now = broken(rules, file);
-    const { above } = register.at.lines[i];
-    const sameAsAbove = above !== null && file.days[d][above] === typed;
-    for (const value of implied(rules, file, d, i)) {
+    const sameAsAbove = !nothing && numberAbove(register, file, d, i) === typed;
+    for (const value of implied(register, file, d, i)) {
       if (value === typed) continue;
       if (sameAsAbove) weigh(value, "lineabove", Slips.KINDS.lineabove);
       else {
@@ -116,11 +128,27 @@
     return list;
   }
 
+  /** The lines of a broken rule in which its difference would fit best. */
+  function nearest(register, file, rule, trusted) {
+    const { d } = rule;
+    return rule.uses
+      .filter((use) => use.d === d && !trusted.has(d + ":" + use.i))
+      .map(({ i }) => {
+        const [value] = implied(register, file, d, i, [rule]);
+        const against = () => total(register.rulesOf(d, i), file);
+        return { i, less: value === undefined ? 0 : against() - trying(file, d, i, value, against) };
+      })
+      .filter(({ less }) => less > 0)
+      .sort((a, b) => b.less - a.less)
+      .slice(0, NEAREST)
+      .map(({ i }) => i);
+  }
+
   /**
    * The differences that no slip explains, as questions for a team: what each is about
    * (`lines`), and the other lines of that day that lead to it (`behind`).
    */
-  function questions(rules, file) {
+  function questions(register, rules, file, trusted) {
     const list = [];
     const told = new Set(); // lines that are already part of a question
     for (const rule of rules) {
@@ -130,9 +158,11 @@
       if (Math.abs(gap) < BROKEN * (r.room || r.tolerance)) continue;
       const lines = r.lines || [rule.about];
       for (const i of lines) told.add(rule.d + ":" + i);
-      const read = rule.behind || rule.uses.filter((use) => use.d === rule.d).map((use) => use.i);
+      const read = !lines.length
+        ? nearest(register, file, rule, trusted)
+        : rule.behind || rule.uses.filter((use) => use.d === rule.d).map((use) => use.i);
       const behind = read.filter((i) => !lines.includes(i));
-      list.push({ d: rule.d, rule: rule.name, team: rule.team, lines, behind, gap: Math.round(gap) });
+      list.push({ d: rule.d, rule: rule.name, team: rule.team, lines, behind, gap: rounded(gap, register.at) });
     }
     return list;
   }
@@ -172,15 +202,15 @@
       slips.push(open[0]);
       settled.add(d + ":" + i);
       work.days[d][i] = value;
-      days = [d - 1, d, d + 1].filter((x) => x >= 0 && x < work.days.length);
+      days = [...new Set(register.rulesOf(d, i).flatMap((rule) => rule.uses.map((use) => use.d)))];
     }
     work.days.forEach((day, d) =>
       day.forEach((value, i) => {
-        if (value === null && !settled.has(d + ":" + i)) slips.push(estimate(register.rulesOf(d, i), work, d, i));
+        if (value === null && !settled.has(d + ":" + i)) slips.push(estimate(register, work, d, i));
       }),
     );
     slips.sort((a, b) => a.d - b.d || a.i - b.i);
-    return { slips, gaps: questions(rules, work) };
+    return { slips, gaps: questions(register, rules, work, trusted) };
   }
 
   return { check, BROKEN };

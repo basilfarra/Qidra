@@ -78,9 +78,9 @@ const row = (name, cells) => (name.padEnd(32) + cells.map((c) => String(c).padSt
 
 /** The report as text. The README shows parts of it, and a test keeps the two the same. */
 function report(count) {
-  const [listed, measured] = TYPISTS.map((typist) => pages(count, typist, 403));
+  const [listed, measured] = TYPISTS.map((typist) => pages(count, typist, 413));
   const months = Math.round(count / 10);
-  const lost = losses(months, 63000000);
+  const lost = losses(months, 83000000);
   const each = (rows, test) => FORMS.map((_, f) => percent(share(rows[f], test)));
   return [
     "WHAT SHOULD THE PAPER ASK FOR?",

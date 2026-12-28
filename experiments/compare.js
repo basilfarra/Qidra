@@ -132,12 +132,12 @@ const row = (name, cells) => (name.padEnd(40) + cells.map((c) => String(c).padSt
 /** The report as text. The README shows parts of it, and a test keeps the two the same. */
 function report(count) {
   const some = Math.round(count / 10);
-  const one = TYPISTS.map((typist) => pages(count, typist, { seed: 401 }));
-  const rough = TYPISTS.map((typist) => pages(count, typist, { seed: 402, spread: 2 }).filter((r) => r.large));
+  const one = TYPISTS.map((typist) => pages(count, typist, { seed: 411 }));
+  const rough = TYPISTS.map((typist) => pages(count, typist, { seed: 412, spread: 2 }).filter((r) => r.large));
   const large = one.map((rows) => rows.filter((r) => r.large));
-  const lost = lossPages(some, { seed: 64000000 });
-  const both = TYPISTS.map((typist) => months(some, typist, { seed: 61000000 }));
-  const clean = months(some, null, { seed: 62000000, events: false });
+  const lost = lossPages(some, { seed: 84000000 });
+  const both = TYPISTS.map((typist) => months(some, typist, { seed: 81000000 }));
+  const clean = months(some, null, { seed: 82000000, events: false });
   const each = (list, work) => list.map(work);
   const first = (key) => (rows) => percent(share(rows, (r) => r[key] === 1));
   const reads = (key) => (rows) => mean(rows.map((r) => r[key])).toFixed(1);

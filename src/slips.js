@@ -72,6 +72,13 @@
 
   /** Numbers that a slip could have turned into `typed`: [{ value, kind, chance }]. */
   function undo(typed, { script = "eastern", unit = "kg" } = {}) {
+    // The sign and the decimal point stay where they are, and the digits are looked at alone.
+    const places = (String(typed).split(".")[1] || "").length;
+    if (places || typed < 0) {
+      const scale = (typed < 0 ? -1 : 1) * 10 ** places;
+      const digits = undo(Math.round(typed * scale), { script, unit: "" });
+      return digits.map((c) => ({ ...c, value: c.value / scale }));
+    }
     const s = digitsOf(typed);
     const found = new Map();
     const consider = (text, kind) => {

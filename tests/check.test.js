@@ -135,6 +135,28 @@ test("missing food is a question for the store", () => {
   assert.ok(Math.abs(result.gaps[0].gap + 333) <= 6);
 });
 
+test("when a difference belongs to no camp, the camp where it fits best is read first", () => {
+  const { settings, at, file } = clean();
+  let asked = 0;
+  for (let day = 5; day < 15; day++) {
+    for (const i of at.camps) {
+      const right = file.days[day][i];
+      file.days[day][i] = right - 70;
+      const { slips, gaps } = check(settings, file);
+      if (!slips.length && !gaps[0].lines.length) {
+        asked++;
+        assert.equal(gaps[0].behind[0], i);
+        assert.ok(gaps[0].behind.length <= 3);
+        // When that camp was read and is right, others are named.
+        const [next] = check(settings, file, { trusted: new Set([day + ":" + i]) }).gaps;
+        assert.ok(next.behind.length && !next.behind.includes(i));
+      }
+      file.days[day][i] = right;
+    }
+  }
+  assert.ok(asked > 30, `${asked} questions`);
+});
+
 test("camps are still checked when nobody typed how many trays were filled", () => {
   const { settings, at, file, day } = clean();
   file.days[day][at.trays] = null;
