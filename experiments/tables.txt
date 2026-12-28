@@ -1,0 +1,35 @@
+OTHER REGISTERS (1000 tables of each kind, 10 to 60 rows)
+Nobody tells the rules. They are looked for in the numbers.
+
+one slip of 5% or more                            slips it knows  slips of a study
+stock card, 4 columns
+  all its rules are found                                   100%              100%
+  it points at the right row, or the one after              100%              100%
+  it points at the mistyped number first                     99%               78%
+  the same table without the slip is marked                   0%                0%
+stock card, 3 columns
+  all its rules are found                                    99%               99%
+  it points at the right row, or the one after               99%               98%
+  it points at the mistyped number first                     96%               67%
+  the same table without the slip is marked                   0%                0%
+stock list, a row for each item
+  all its rules are found                                   100%              100%
+  it points at the right row, or the one after              100%              100%
+  it points at the mistyped number first                     81%               43%
+  the same table without the slip is marked                   0%                0%
+water points, totals on both sides
+  all its rules are found                                   100%              100%
+  it points at the right row, or the one after              100%              100%
+  it points at the mistyped number first                    100%              100%
+  the same table without the slip is marked                   0%                0%
+cash book, with decimals
+  all its rules are found                                   100%              100%
+  it points at the right row, or the one after               99%               98%
+  it points at the mistyped number first                     98%               64%
+  the same table without the slip is marked                   0%                0%
+
+one real loss, every number typed correctly        asked at once   after the looks
+stock card, 4 columns                                        96%              100%
+stock card, 3 columns                                        96%              100%
+stock list, a row for each item                              94%              100%
+cash book, with decimals                                    100%              100%

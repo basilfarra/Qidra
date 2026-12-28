@@ -563,6 +563,86 @@ h1 .ruqaa {
   font-weight: 600;
 }
 
+/* Somebody's own table */
+.paste {
+  max-width: 60rem;
+}
+.paste textarea {
+  display: block;
+  width: 100%;
+  margin-block: 6px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--cell);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  tab-size: 14;
+  resize: vertical;
+}
+.paste .note {
+  margin-top: 12px;
+}
+#problem:not(:empty) {
+  margin-top: 10px;
+  color: var(--red);
+  font-weight: 600;
+}
+#work {
+  margin-top: 16px;
+  scroll-margin-top: 12px;
+}
+.desk.own {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.side {
+  display: grid;
+  gap: 16px;
+}
+#table {
+  max-height: 34rem;
+  overflow: auto;
+}
+table.own thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+}
+table.own td {
+  cursor: pointer;
+  position: relative;
+}
+table.own td.read {
+  background: var(--red-wash);
+  text-decoration: underline wavy var(--red);
+  text-underline-offset: 4px;
+}
+table.own td.ask {
+  background: var(--amber-wash);
+}
+table.own td.behind {
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--turmeric) 55%, transparent);
+}
+table.own td.mine {
+  box-shadow: inset 0 -3px 0 var(--blue);
+}
+.rule {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding-block: 7px;
+}
+.rule small {
+  display: block;
+  color: var(--soft);
+}
+#rules + .note {
+  margin-top: 10px;
+}
+
 /* Dashboard */
 .board {
   margin-top: 34px;
@@ -898,6 +978,9 @@ footer {
   }
   .narrow .ask select {
     margin-bottom: 8px;
+  }
+  .side {
+    display: contents;
   }
   .review {
     order: -1;

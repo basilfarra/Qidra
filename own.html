@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qidra: check your own register</title>
+    <meta
+      name="description"
+      content="Paste a table that was typed from paper. The page finds which columns must agree, names the number to read again, and asks about a difference that no typing slip explains. Nothing leaves your computer."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- The words come from src/text.js: data-text names the text that belongs there. -->
+    <header class="top">
+      <div class="intro">
+        <h1><span lang="en">Qidra</span> <span class="ruqaa" lang="ar">قدرة</span></h1>
+        <p class="question" data-text="open"></p>
+        <p data-text="lead"></p>
+      </div>
+      <div class="tools">
+        <button type="button" id="language"></button>
+        <a class="button" id="back" href="index.html" data-text="back"></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="card paste" id="paste">
+        <label for="text" data-text="paste"></label>
+        <textarea id="text" rows="7" spellcheck="false" dir="ltr"></textarea>
+        <div class="row">
+          <button type="button" class="main" id="check" data-text="check"></button>
+          <button type="button" id="example" data-text="example"></button>
+          <label class="field"
+            ><span data-text="script"></span>
+            <select id="script">
+              <option value="eastern">١٢٣</option>
+              <option value="western">123</option>
+            </select>
+          </label>
+        </div>
+        <p class="note" data-text="private"></p>
+        <p id="problem" role="alert"></p>
+      </section>
+
+      <div id="work" hidden>
+        <div class="desk own">
+          <section class="card" aria-labelledby="tableTitle">
+            <h2 id="tableTitle" data-text="table"></h2>
+            <p class="note" data-text="tableNote"></p>
+            <div class="wide" id="table" role="group" aria-labelledby="tableTitle" tabindex="0"></div>
+            <div class="row" id="after"></div>
+          </section>
+          <div class="side">
+            <section class="card review" aria-labelledby="reviewTitle">
+              <h2 id="reviewTitle" data-text="review"></h2>
+              <div id="review" aria-live="polite"></div>
+            </section>
+            <section class="card" aria-labelledby="rulesTitle">
+              <h2 id="rulesTitle" data-text="rules"></h2>
+              <p class="note" data-text="rulesNote"></p>
+              <div id="rules"></div>
+              <p class="note" data-text="advice"></p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p data-text="invented"></p>
+    </footer>
+
+    <script src="src/slips.js"></script>
+    <script src="src/check.js"></script>
+    <script src="src/table.js"></script>
+    <script src="src/find.js"></script>
+    <script src="src/text.js"></script>
+    <script src="src/dom.js"></script>
+    <script src="src/own.js"></script>
+  </body>
+</html>
