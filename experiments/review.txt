@@ -1,0 +1,19 @@
+A PERSON FOLLOWS EVERY HINT (100 months, 2800 pages of 33 lines, 450 real losses)
+The machine of the right column read 9909 of 10000 digits correctly.
+
+                                             typed by a person   read by a machine
+pages with a number off by 5% or more                      22%                 46%
+  after the review, Qidra                                   1%                  1%
+  after the review, formula alerts                          1%                  1%
+pages with any wrong number                                27%                 70%
+  after the review, Qidra                                   5%                 33%
+  after the review, formula alerts                          5%                 31%
+lines read again on a page
+  Qidra                                                    0.8                 1.4
+  formula alerts                                           2.6                 3.6
+real losses left as a question
+  Qidra                                             448 of 450          448 of 450
+  formula alerts                                    448 of 450          448 of 450
+questions without a loss behind them
+  Qidra                                               0 of 448            2 of 450
+  formula alerts                                      0 of 448            3 of 451

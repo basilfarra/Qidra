@@ -2,9 +2,11 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const World = require("../src/world.js");
 const Rules = require("../src/rules.js");
+const Check = require("../src/check.js");
 const Balances = require("../experiments/balances.js");
 const Fewest = require("../experiments/fewest.js");
 const Measured = require("../experiments/measured.js");
+const Review = require("../experiments/review.js");
 
 test("the balance rules see one typing error, and no more", () => {
   for (const [a, b] of [
@@ -68,4 +70,43 @@ test("the other typist makes every kind of slip, and only whole numbers", () => 
     }
     assert.ok(made > 100, kind);
   }
+});
+
+test("the machine makes the mistakes that were counted, digit by digit", () => {
+  const { counts, digits, read_correctly: right } = require("../experiments/handwriting/confusion.json");
+  assert.equal(
+    counts.flat().reduce((a, b) => a + b),
+    digits,
+  );
+  assert.equal(
+    counts.reduce((sum, row, digit) => sum + row[digit], 0),
+    right,
+  );
+  const shown = month.paper.flat().map(String);
+  const wrongly = (digit) => 1 - counts[digit][digit] / counts[digit].reduce((a, b) => a + b);
+  const expected = shown.join("").split("").map(wrongly);
+  const rng = World.random(3);
+  let wrong = 0;
+  for (let n = 0; n < 30; n++) {
+    Review.machine(month, rng)
+      .days.flat()
+      .forEach((value, i) => {
+        const read = String(value).padStart(shown[i].length, "0"); // 0384 was read as 384
+        wrong += [...read].filter((digit, k) => digit !== shown[i][k]).length;
+      });
+  }
+  const ratio = wrong / 30 / expected.reduce((a, b) => a + b);
+  assert.ok(ratio > 0.85 && ratio < 1.15, `${ratio}`);
+});
+
+test("a review puts the file right, and a right file needs none", () => {
+  const { Qidra } = Review.WAYS;
+  const file = Review.machine(month, World.random(3));
+  const wrong = () => file.days.flat().filter((typed, n) => typed !== month.paper.flat()[n]).length;
+  const before = wrong();
+  const read = Review.review(register, file, month.paper, Qidra);
+  assert.ok(wrong() < 0.6 * before);
+  assert.ok(read.size < 3 * month.paper.length);
+  assert.deepEqual(Check.check(register, file, { trusted: read }), { slips: [], gaps: [] });
+  assert.equal(Review.review(register, rightFile(), month.paper, Qidra).size, 0);
 });
