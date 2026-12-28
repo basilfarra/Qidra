@@ -14,7 +14,8 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - name: The two reports are what the experiments print
+      - name: The reports are what the experiments print
         run: |
-          node experiments/compare.js | diff - experiments/compare.txt
-          node experiments/form.js | diff - experiments/form.txt
+          for name in compare review form tables; do
+            node experiments/$name.js | diff - experiments/$name.txt
+          done

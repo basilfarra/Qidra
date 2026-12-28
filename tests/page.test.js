@@ -7,6 +7,8 @@ const World = require("../src/world.js");
 const Slips = require("../src/slips.js");
 const Rules = require("../src/rules.js");
 const Check = require("../src/check.js");
+const Table = require("../src/table.js");
+const Find = require("../src/find.js");
 
 const root = path.join(__dirname, "..");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8").replace(/\r\n/g, "\n");
@@ -25,7 +27,7 @@ test("the two languages say the same things", () => {
 });
 
 test("the page opens by double-click: no build step, no server, nothing from other sites", () => {
-  const html = read("index.html") + read("copy.html");
+  const html = read("index.html") + read("copy.html") + read("own.html");
   const css = read("styles.css");
   assert.doesNotMatch(html, /type="module"/);
   const files = [...html.matchAll(/(?:src|href)="([^"]+)"/g), ...css.matchAll(/url\("(?!data:)([^"]+)"\)/g)].map(
@@ -38,29 +40,87 @@ test("the page opens by double-click: no build step, no server, nothing from oth
   }
 });
 
-test("the README quotes the printed reports", () => {
+test("the README and the results page quote the printed reports", () => {
   const cells = (line) => line.trim().split(/ {2,}/);
-  const compare = read("experiments/compare.txt").split("\n").map(cells);
-  const form = read("experiments/form.txt").split("\n").map(cells);
-  const quoted = [
-    ...read("README.md")
-      .replaceAll("**", "")
-      .matchAll(/^\| ([^|]+) \| (\d+%) \| (\d+%) \|$/gm),
-  ].map((m) => m.slice(1));
-  assert.equal(quoted.length, 11);
-  for (const [name, a, b] of quoted) {
+  const [compare, form, review, tables] = ["compare", "form", "review", "tables"].map((name) =>
+    read(`experiments/${name}.txt`).split("\n").map(cells),
+  );
+  const under = (report, heading, name) =>
+    report
+      .slice(report.findIndex((row) => row[0] === heading) + 1)
+      .find((row) => row[0] === name)
+      .slice(1);
+  const readme = read("README.md").replaceAll("**", "");
+  const results = read("docs/results.md").replaceAll("**", "");
+  const quoted = (text) => [...text.matchAll(/^\| ([^|]+) \| (\d[^|]*) \| (\d[^|]*) \|$/gm)].map((m) => m.slice(1));
+
+  // The review stands in both, the other tables only on the results page.
+  const [large, off] = ["pages with a number off by 5% or more", "questions without a loss behind them"];
+  const reviewed = [
+    [large, ...review.find((row) => row[0] === large).slice(1)],
+    ["the same after the review", ...under(review, large, "after the review, Qidra")],
+    ["lines read again on a page", ...under(review, "lines read again on a page", "Qidra")],
+    ["lines read again with formula alerts", ...under(review, "lines read again on a page", "formula alerts")],
+    ["real losses left as a question", ...under(review, "real losses left as a question", "Qidra")],
+    [off, ...under(review, off, "Qidra")],
+  ];
+  assert.deepEqual(quoted(readme), [...reviewed.slice(0, 3), ...reviewed.slice(4)]);
+  const rows = quoted(results);
+  assert.deepEqual(rows.slice(0, 6), reviewed);
+  assert.equal(rows.length, 6 + 4 + 4);
+  for (const [name, a, b] of rows.slice(6)) {
     const known = compare.some((row) => row.join("|") === [name, a, b].join("|"));
     const ofForm = form.some((row) => row[0] === name && row[1] === a && row[4] === b); // the whole page, without both
     assert.ok(known || ofForm, `${name}: ${a}, ${b}`);
   }
-  assert.ok(compare.some((row) => row[0] === "had no loss behind them" && row[2] === "18%"));
 
-  // The short version near the top of the README.
-  const percent = (name, column) => parseInt(compare.find((row) => row[0] === name)[column], 10);
-  const short = read("README.md");
-  assert.ok(short.includes(`the right one on ${percent("Qidra", 2)} of 100 pages`));
-  const [store, road] = [1, 2].map((column) => percent("Qidra: ask the team", column));
-  assert.ok(short.includes(`in ${store} of 100 losses from the store and ${road} of 100 on the road`));
+  // The numbers in the sentences.
+  const says = (text, ...parts) => parts.forEach((part) => assert.ok(text.includes(part), part));
+  const number = (cell) => parseInt(cell, 10);
+  const first = (name) => number(under(compare, "the first line read is the mistyped one", name)[1]);
+  const alerts = under(review, "lines read again on a page", "formula alerts");
+  const wrong = review.find((row) => row[0] === "pages with any wrong number");
+  const still = under(review, wrong[0], "after the review, Qidra").map(number);
+  const store = form.find((row) => row[0] === "losses in the store").map(number);
+  const [asked, then] = ["what is said first", "after one line was read again"].map((when) =>
+    under(compare, when, "Qidra: ask the team").map(number),
+  );
+  const tried = (name) => tables.filter((row) => row[0] === name).map((row) => row.slice(1).map(number));
+  const rules = Math.min(...tried("all its rules are found").flat());
+  const place = Math.min(...tried("it points at the right row, or the one after").flat());
+  const named = tried("it points at the mistyped number first").map((row) => row[1]);
+  assert.equal(Math.max(...named), 100); // the water points, where two totals cross
+  const inBalance = named.filter((n) => n < 100);
+  assert.equal(Math.max(...tried("the same table without the slip is marked").flat()), 0);
+  const losses = tables
+    .slice(tables.findIndex((row) => /^one real loss/.test(row[0])) + 1)
+    .filter((row) => row.length === 3);
+  assert.equal(losses.length, 4);
+  const atOnce = Math.min(...losses.map((row) => number(row[1])));
+  assert.ok(losses.every((row) => row[2] === "100%"));
+  says(
+    readme,
+    `takes ${alerts.join(" and ")} lines on a page`,
+    `the mistyped one ${first("Qidra")} times in 100`,
+    `official statistics reaches ${first("fewest changes (Fellegi, Holt)")}.`,
+    `${number(wrong[2])} of 100 pages came out with a wrong number`,
+    `fall from ${store[1]} of 100 to none`,
+    `at least ${rules} of 100 tables`,
+    `at the right place in at least ${place} of 100.`,
+  );
+  assert.equal(store[4], 0);
+  says(
+    results,
+    `${number(wrong[2])} of 100 pages came out with a wrong number`,
+    `${still[0]} of 100 typed pages and ${still[1]} of 100 pages read by the machine`,
+    `about ${asked[0]} of 100 losses from the store and ${asked[1]} of 100 on the road`,
+    `about ${then[0]} and ${then[1]} of 100`,
+    `at least ${rules} of 100 tables`,
+    `at least ${place} of 100 tables`,
+    `at once in at least ${atOnce} of 100 tables`,
+    `in ${Math.min(...inBalance)} to ${Math.max(...inBalance)} of 100 tables`,
+  );
+  assert.ok(compare.some((row) => row[0] === "fewest changes: a number is wrong" && row[1] === "100%"));
 });
 
 test("the example in the README is the day on which the page opens", () => {
@@ -121,7 +181,30 @@ test("the example in the README is the day on which the page opens", () => {
   assert.ok(meant.every(({ value }) => Math.abs(value - shares[9]) > 100));
 });
 
-test("each mistake and each loss leaves the trace that the README shows", () => {
+test("the example table holds one slip and one loss, as the picture in the README says", () => {
+  const example = read("src/own.js").match(/EXAMPLE = (\[[\s\S]+?\]);/)[1];
+  const table = Table.read(
+    [languages.en.own.headings.slice(1), ...JSON.parse(example.replace(/,\s*\]/g, "]"))]
+      .map((row) => row.join("\t"))
+      .join("\n"),
+  );
+  const { slips, gaps } = Check.check(Find.register(table, Find.find(table)), { days: table.rows });
+  assert.deepEqual(
+    slips.map(({ d, i, typed, value, kind }) => [d + 1, table.names[i], typed, value, kind]),
+    [[5, "Issued", 84, 48, "swapped"]],
+  );
+  assert.deepEqual(
+    gaps.map(({ d, lines, gap }) => [d + 1, table.names[lines[0]], gap]),
+    [[8, "Left", -35]],
+  );
+  for (const text of [
+    "Issued on 5/11 is marked: 84 was typed, 48 would fit",
+    "On 8/11 the stock that is left is 35 less",
+  ])
+    assert.ok(read("README.md").includes(text), text);
+});
+
+test("each mistake and each loss leaves the trace that docs/method.md shows", () => {
   const settings = { ...World.defaults(), seed: 4, events: false };
   const month = World.makeMonth(settings);
   const { at, rules } = Rules.kitchen(settings);
@@ -138,16 +221,30 @@ test("each mistake and each loss leaves the trace that the README shows", () => 
     return [...new Set(broken.map((rule) => rule.name + (rule.d > d ? " tomorrow" : "")))].sort();
   };
   const wrongly = (i) => traceOf((days) => (days[d][i] = Math.round(days[d][i] * 0.6)));
-  assert.deepEqual(wrongly(at.rounds[1]), ["filled", "used"]);
-  assert.deepEqual(wrongly(at.trays), ["delivered", "filled", "share"]);
-  assert.deepEqual(wrongly(rice.used), ["stock", "used"]);
-  assert.deepEqual(wrongly(rice.left), ["stock", "stock tomorrow"]);
-  assert.deepEqual(wrongly(rice.received), ["stock"]);
-  assert.deepEqual(wrongly(at.camps[6]), ["delivered", "share"]);
-  const lostFood = traceOf((days) => days.slice(d).forEach((day) => (day[rice.left] -= 300)));
-  assert.deepEqual(lostFood, ["stock"]);
-  assert.deepEqual(
-    traceOf((days) => (days[d][at.camps[6]] -= 400)),
-    ["delivered", "share"],
-  );
+  const traces = {
+    "a cooking round typed wrongly": wrongly(at.rounds[1]),
+    "the trays filled typed wrongly": wrongly(at.trays),
+    "the food used typed wrongly": wrongly(rice.used),
+    "what is left typed wrongly": wrongly(rice.left),
+    "the food received typed wrongly": wrongly(rice.received),
+    "food lost from the store": traceOf((days) => days.slice(d).forEach((day) => (day[rice.left] -= 300))),
+    "a camp typed wrongly": wrongly(at.camps[6]),
+    "trays lost on the road": traceOf((days) => (days[d][at.camps[6]] -= 400)),
+  };
+  const columns = [["filled"], ["used"], ["stock"], ["delivered", "share"]];
+  const shown = [
+    ...read("docs/method.md")
+      .replaceAll("**", "")
+      .matchAll(/^\| (\w[^|]+) \|(.*●.*)\|$/gm),
+  ];
+  const said = shown.map(([, name, cells]) => [
+    name,
+    cells
+      .split("|")
+      .flatMap((cell, n) =>
+        (cell.includes("●") ? columns[n] : []).concat(cell.includes("tomorrow") ? "stock tomorrow" : []),
+      )
+      .sort(),
+  ]);
+  assert.deepEqual(Object.fromEntries(said), traces);
 });

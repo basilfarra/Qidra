@@ -1,6 +1,15 @@
 # Qidra قدرة
 
+[![tests](https://github.com/basilfarra/Qidra/actions/workflows/tests.yml/badge.svg)](https://github.com/basilfarra/Qidra/actions/workflows/tests.yml)
+
 **Which line should I read again?**
+
+Qidra checks a register that was copied from paper into a file. It names the number that was probably typed wrongly, and it asks about a difference that no typing mistake explains. It never sees the paper.
+
+- **[Check your own register](https://basilfarra.github.io/Qidra/own.html)**: copy a table from Excel and paste it
+- **[Open the simulator](https://basilfarra.github.io/Qidra/)**: a month in an invented relief kitchen
+
+There is nothing to install, and what you paste stays on your computer. The pages speak English and Arabic. To use them without internet, download the folder and open `own.html` or `index.html`.
 
 ## The work behind it
 
@@ -12,13 +21,28 @@ My part was the numbers. Every day I
 - compared them with the weekly meal plan, and worked out what the next day needed
 - checked the file before the report went out, and told the supervisors and the teams what did not agree
 
-When two numbers do not agree, there can be two very different reasons. One of them was typed wrongly, or food is really missing. In a spreadsheet both look the same. The first needs one more look at the paper. The second is a question for a team, because missing trays are meals that did not arrive.
+When two numbers do not agree, there can be two very different reasons. One of them was typed wrongly, or food is really missing. In a spreadsheet both look the same, and in any register it does harm to take one for the other:
 
-I built Qidra to tell the two apart.
+- **A typing mistake taken for a loss** makes an honest team explain food that was never missing.
+- **A loss taken for a typing mistake** disappears. Somebody changes a number until the sheet agrees, and nobody looks for the food. Missing trays are meals that did not arrive.
+
+A typing mistake needs one more look at the paper. A loss needs a question to the right team. I built Qidra to tell the two apart.
+
+The problem is wider than aid work. When the stock records of 37 shops of one company were compared with the shelves, 65% of nearly 370,000 records were wrong ([DeHoratius and Raman, 2008](https://doi.org/10.1287/mnsc.1070.0789)).
+
+## Check your own register
+
+[![A stock card of 14 days. Issued on 5/11 is marked: 84 was typed, 48 would fit, two digits changed places. On 8/11 the stock that is left is 35 less than it should be, and no typing slip explains it. Beside the table are the two rules that were found in the numbers.](docs/own.png)](https://basilfarra.github.io/Qidra/own.html)
+
+1. Copy a table from Excel with its headings and paste it into [the page](https://basilfarra.github.io/Qidra/own.html).
+2. The page finds in the numbers which columns must agree: a total, a balance that is carried on, or two numbers that grow together.
+3. It names the number to read again, or the difference to ask about. You look at the paper and decide.
+
+One habit makes this work: **type the totals as they stand on the paper.** A total that Excel works out always agrees, and then it catches nothing.
 
 ## One day, two differences
 
-Everything from here on is invented: the kitchen, the camps, the numbers and the losses.
+This is how the two are told apart. The kitchen, the camps, the numbers and the losses are invented.
 
 A page of the paper register was typed into a file. The file says that 14,809 trays were filled, and 952 of them are in nobody's line. Two camps have only about half of their share:
 
@@ -31,20 +55,9 @@ One of these two numbers was typed wrongly. The other one is right, and the tray
 
 **Camp 7.** 494 is 944 with two digits changed places, and 944 is its share. No common slip turns a number near 1,120 into 612. So Camp 10 is not a line to correct. It is a question for the distribution team.
 
-Qidra does this for all 33 lines of a page, and it never sees the paper. **[Open the simulator](https://basilfarra.github.io/Qidra/)**, which starts on this day.
+[The simulator](https://basilfarra.github.io/Qidra/) starts on this day and does this for all 33 lines of a page. It follows the work described above: the page of the day, the trays for each camp, and the store against the weekly plan. Change any number and see whether it is caught.
 
 ![The page of this day. Qidra marks Camp 7 and suggests 944. Once it is corrected, one question is left, for the distribution team. Then Camp 3 is typed as 357 instead of 537, and that line is marked at once.](docs/qidra.gif)
-
-The simulator follows the work described above: the page of the day, the trays for each camp, and the store against the weekly plan. Change any number and see whether it is caught. You can also **[copy a page yourself](https://basilfarra.github.io/Qidra/copy.html)** and see whether your own slips are found. The pages speak English and Arabic. They also work without internet: download the folder and open `index.html`.
-
-## What it is good for
-
-- **Less reading.** A page has 33 lines. When a number was off by 5% or more, the first line that Qidra named was the right one on 96 of 100 pages.
-- **The right question.** When food was really missing, it asked the right team at once in 83 of 100 losses from the store and 95 of 100 on the road. The usual method of official statistics blames a number every time.
-- **A better paper form.** It shows which numbers a form has to keep, because they are the ones that catch mistakes.
-- **Other registers.** The checker takes the rules of a register and knows nothing about kitchens. One of the tests gives it a water point.
-
-The pages behind these numbers are invented, not real. The [results](#results) have the tests, and the [limits](#limits) say what is still unknown.
 
 ## How a page can check itself
 
@@ -55,68 +68,35 @@ A register says most things more than once. The pots tell how many trays to expe
   <img src="docs/rules-light.png" alt="The numbers of this day and the four rules between them. 595 pots make about 14,875 trays, and 14,809 were filled: this holds. They need about 2,380 kg of rice, and 2,300 kg were used: this holds. 11,458 kg less 2,300 kg leave 9,157 kg: this holds. The camps and the trays kept add up to 13,857: 952 trays are missing.">
 </picture>
 
-On this day three of the four rules hold, so the pots, the trays filled and the rice are most likely right. The fourth is broken, and the search is down to the camps. Every mistake and every loss breaks its own set of rules:
-
-| what went wrong | pots and trays | pots and food | store balance | trays and camps |
-| --- | :---: | :---: | :---: | :---: |
-| a cooking round typed wrongly | ● | ● | | |
-| the trays filled typed wrongly | ● | | | ● |
-| the food used typed wrongly | | ● | ● | |
-| what is left typed wrongly | | | ● today and tomorrow | |
-| the food received typed wrongly | | | ● | |
-| **food lost from the store** | | | ● | |
-| a camp typed wrongly | | | | ● |
-| **trays lost on the road** | | | | ● |
+On this day three of the four rules hold, so the pots, the trays filled and the rice are most likely right. The fourth is broken, and the search is down to the camps.
 
 - **One number that breaks several rules is wrong.** A loss breaks one.
-- **When a slip and a loss leave the same trace, the digits decide**, as they did for Camp 7 and Camp 10.
+- **When a slip and a loss break the same rule, the digits decide**, as they did for Camp 7 and Camp 10.
 - **Digits are confused as they look on the paper.** A register in ٠١٢٣٤٥٦٧٨٩ is typed as 0123456789, and there ٥ looks like 0 and ٦ looks like 7.
 
-[How the checker decides](docs/method.md) has the formulas and the numbers that were chosen by hand. The rules of the kitchen are in [`src/rules.js`](src/rules.js), apart from the checker in [`src/check.js`](src/check.js).
+[How the checker decides](docs/method.md) has the formulas and the numbers that were chosen by hand.
 
-## Results
+## Does it work?
 
-All of this was measured on invented months, not on a real register.
+On invented registers, yes. The largest test has 100 months with mistakes and 450 real losses. A simulated person reads every line that Qidra names, corrects it from the paper, and looks again until no line is left to read:
 
-### It finds the wrong line as often as the usual method does
-
-How often is the mistyped number in the first line that is read again?
-
-| the first line read is the mistyped one | slips it knows | slips counted in a study |
+| 2,800 pages of 33 lines | typed by a person | read by a machine |
 | --- | ---: | ---: |
-| from top to bottom | 4% | 4% |
-| formula alerts, all rules | 64% | 71% |
-| fewest changes (Fellegi, Holt) | 93% | 95% |
-| **Qidra** | **98%** | **96%** |
+| pages with a number off by 5% or more | 22% | 46% |
+| the same after the review | 1% | 1% |
+| lines read again on a page | 0.8 | 1.4 |
+| real losses left as a question | 448 of 450 | 448 of 450 |
+| questions without a loss behind them | 0 of 448 | 2 of 450 |
 
-Each page has 33 lines and one slip that changes its number by 5% or more. "Formula alerts" is a good spreadsheet in which broken rules turn red. "Fewest changes" is the usual method of official statistics: change as few numbers as possible until every rule holds.
+Both columns are simulated. The typist on the left makes the kinds of slip that [a study](https://www-users.york.ac.uk/~pc530/pubs/Wiseman_HCI2011.pdf) counted, in about 1 of 100 numbers. The machine on the right makes the mistakes of a small network that learned to read handwritten ٠١٢٣ and reads 99 of 100 digits correctly.
 
-The right column is the harder test. Its slips follow the shares that [Wiseman, Cairns and Cox (2011)](https://www-users.york.ac.uk/~pc530/pubs/Wiseman_HCI2011.pdf) counted when people typed numbers, and Qidra does not know most of those kinds. There it is hardly better than the usual method.
+- **It saves reading.** A good spreadsheet turns broken rules red. Reading every line behind a red formula ends with an equally good file, but takes 2.6 and 3.6 lines on a page.
+- **It finds the wrong line, and it knows when no line is wrong.** On a page with one slip of the study, the first line it names is the mistyped one 96 times in 100. The usual method of official statistics reaches 95. But that method blames a number every time, also when food is really missing.
+- **A machine needs the check more than a person.** 99 of 100 digits sounds safe, but a page has more than 100 digits, and 70 of 100 pages came out with a wrong number.
+- **A tidy form catches less.** Five lines of the page could be worked out from the others. When the form leaves them out, the losses that are noticed in the store fall from 83 of 100 to none.
+- **It is not tied to a kitchen.** Nobody told it the rules of stock cards, stock lists, water points and cash books. It found them in at least 99 of 100 tables, and with one mistyped number in the table it pointed at the right place in at least 98 of 100.
 
-### It also knows when no line is wrong
-
-Food was lost, and every number was typed correctly. What is said first?
-
-| what is said first | food lost from the store | trays lost on the road |
-| --- | ---: | ---: |
-| fewest changes: a number is wrong | 100% | 100% |
-| Qidra: read a line again | 15% | 4% |
-| Qidra: ask the team | 83% | 95% |
-
-Here they differ. The usual method has one answer for every page: a number is wrong. Qidra can also say that the numbers are right and something is missing. When it sends the reader to a line first, one look is nearly always enough, and then it asks the team. One or two losses in a hundred are not noticed ([full report](experiments/compare.txt)).
-
-### The numbers a tidy form would drop are the ones that catch mistakes
-
-Five of the 33 lines could be worked out from the others: the trays filled, and what is left of each item in the store. Somebody who tidies up the form would remove them.
-
-| what the paper asks for | whole page | without the five lines |
-| --- | ---: | ---: |
-| slips it knows | 97% | 79% |
-| slips counted in a study | 94% | 86% |
-| losses in the store | 85% | 0% |
-| losses on the road | 92% | 76% |
-
-The first two rows are again the share of slips found in the first line. The last two are the real losses that were noticed at all. The usual method needs these five lines too, so this does not depend on Qidra ([full report](experiments/form.txt)). A database avoids storing a number that can be calculated. On paper, that number is the check.
+[The results](docs/results.md) have all the tables, and what each test leaves open.
 
 ## What it keeps to
 
@@ -127,43 +107,50 @@ The first two rows are again the share of slips found in the first line. The las
 
 ## Limits
 
-- No real register was used, and no organisation has used the checker. The months and their losses are invented, and so are the tolerances of the rules.
-- I found no measurement of how people mistype a register written in ٠١٢٣. The study behind the harder test used numbers that people remembered or heard. [The copying page](https://basilfarra.github.io/Qidra/copy.html) is made to measure this, and [the plan](docs/study.md) says how. It has not been carried out.
+- No real register was used, and no organisation has used the checker. The months, the losses and the tolerances of the rules are invented, and the person in the review never misreads the paper.
+- I found no measurement of how people mistype a register written in ٠١٢٣. [The copying page](https://basilfarra.github.io/Qidra/copy.html) is made to measure it, and [the plan](docs/study.md) says how. It has not been carried out. It is the next step.
+- The machine in the test reads single, clean digits. A photographed page is harder.
 - Very small slips stay hidden. A camp typed as 296 trays instead of 295 breaks no rule.
-- In whole months with the slips of the study, 18% of its questions about a loss had a slip behind them. The page therefore says to read the marked lines first.
+- A table must repeat itself somewhere. A list in which no number follows from the others cannot be checked.
+
+## What is old here, and what I did not find elsewhere
+
+Checking numbers against rules is old. The usual method goes back to Fellegi and Holt (1976). Finding the rules of a spreadsheet in its numbers is known too ([Kolb and others, 2017](https://doi.org/10.1007/s10994-017-5640-x)).
+
+In the work that I read, I did not find these:
+
+- telling a typing mistake from a real loss by the shape of the digits, so that the loss becomes a question for a team
+- the slips between a paper in ٠١٢٣ and a file in 0123
+- a test of which numbers a paper form has to keep because they catch mistakes
+
+[Related work](docs/related.md) says what each paper did and where Qidra differs.
 
 ## Where it comes from
 
-The question is older than the kitchen. In 2016, as an intern at the Municipality of Khan Younis, I validated and synchronised data between MySQL and Oracle: two records of the same thing that had to agree.
+The question is older than the kitchen. In 2016, as an intern at the Municipality of Khan Younis, I validated and synchronised data between MySQL and Oracle: two records of the same thing that had to agree. Two other projects of mine ask it of other records: a [complaints register](https://github.com/basilfarra/CFM-Data-Quality-Tracker) that is checked against its own dates and rules, and [ScholarForge](https://github.com/basilfarra/Scholar-Forge), which checks that the evidence for an application can be found in the CV.
 
 Qidra was built after both jobs and was never used in either place. It contains none of their files, forms, records or names. Only the size of the kitchen follows my experience, and nothing here is a report about that kitchen.
 
-Two other projects of mine ask the same question of other records: a [complaints register](https://github.com/basilfarra/CFM-Data-Quality-Tracker) that is checked against its own dates and rules, and [ScholarForge](https://github.com/basilfarra/Scholar-Forge), which checks that the evidence for an application can be found in the CV.
-
-The code was written with the help of Claude (Anthropic).
-
 Qidra is a Palestinian rice dish, named after the pot it is cooked in. With other vowels the same letters mean "ability".
 
-## Related work
+## Questions, mistakes and ideas
 
-- "Fewest changes" is the method of I. P. Fellegi and D. Holt, *A systematic approach to automatic edit and imputation*, Journal of the American Statistical Association 71 (1976), pages 17 to 35. It is still the basis of most automatic editing in official statistics ([Scholtus, 2016](https://www150.statcan.gc.ca/n1/pub/12-001-x/2016001/article/14538-eng.htm)). Here it is written from its description, with the settings that suited it best.
-- Two later papers come closest to what Qidra does. In [Scholtus (2013)](https://www150.statcan.gc.ca/n1/pub/12-001-x/2013001/article/11825-eng.htm) a correct number may break a rule. In Scholtus (2016) the method counts operations, such as two numbers that were exchanged, instead of changed numbers. Qidra's operations are the slips of a person who reads ٠١٢٣ and types 0123, and a rule that stays broken becomes a question for a team.
-- Undoing a simple typing error so that a balance holds again: [Scholtus (2009)](https://www.cbs.nl/nl-nl/achtergrond/2009/48/automatic-correction-of-simple-typing-errors-in-numerical-data-with-balance-edits), now `correct_typos` in the R package [`deductive`](https://search.r-project.org/CRAN/refmans/deductive/html/correct_typos.html). It needs balances that hold exactly, up to rounding, and most rules of a kitchen hold only roughly. The full report has it too.
-- Asking again only the answers that are probably wrong: [Usher (Chen and others, 2010)](https://tap2k.org/papers/ICDE10_conf_full_646.pdf), tested on a survey and on the intake forms of a clinic in Tanzania. It learns from earlier forms and takes a wrong value to be random. Here there are no earlier forms, only the rules of the work, and a slip has a shape.
-- A number that can be calculated from two others works as a check. In an experiment of Wiseman and others (2013), told again in [their paper of 2015](https://research.gold.ac.uk/17451/1/VisualChecks.pdf), people who were asked to double-check their typing caught 36% of their errors. With such a number in the task, all errors were caught.
-- Weighing a slip as a probability comes from spelling correction: [Kernighan, Church and Gale (1990)](https://aclanthology.org/C90-2036/).
+Qidra is made and looked after by [Basil Al-Farra](https://github.com/basilfarra). The code was written with the help of Claude (Anthropic).
+
+Did it name the wrong number, or miss one? [Open an issue](https://github.com/basilfarra/Qidra/issues) and say what kind of table it was. Please leave out real names and numbers: an invented table with the same problem is the best help. To cite the project, use "Cite this repository" on its GitHub page.
 
 ## Files
 
 | file | what it does |
 | --- | --- |
-| `index.html` | the simulator: the day, the camps, the store. Change any number and everything follows |
-| `copy.html` | copy a page yourself |
-| `src/world.js` | invents a month: the plan, the store, the pots, the trays, the camps, the losses |
-| `src/slips.js` | types the paper into a file, with slips, and knows how to undo them |
-| `src/rules.js` | what must agree in a kitchen |
-| `src/check.js` | finds the line to read again |
-| `experiments/` | `npm run compare` and `npm run form` print the two reports, about a minute each |
+| `own.html` | check your own table |
+| `index.html` | the simulator: the day, the camps, the store |
+| `copy.html` | copy a page yourself, and see whether your slips are found |
+| `src/check.js` | finds the number to read again, in any register |
+| `src/find.js`, `src/table.js` | read a pasted table and find its rules |
+| `src/rules.js`, `src/world.js` | what must agree in a kitchen, and an invented month of it |
+| `src/slips.js` | the typing slips, and how to undo them |
+| `experiments/` | `npm run compare`, `review`, `form` and `tables` print the four reports, about two minutes at most for each |
 | `tests/` | `npm test` needs Node 20 or newer and no packages |
 
 MIT licence. The fonts keep their own licence (`fonts/OFL.txt`).
