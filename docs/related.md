@@ -1,12 +1,15 @@
 # Related work
 
-Notes on what I read, and where Qidra differs. I read these papers for this project and may have missed others.
+Notes from a search in December 2026, made with the help of Claude, and where Qidra differs. Other work may have been missed.
 
 ## Checking numbers against rules
 
 - "Fewest changes" is the method of I. P. Fellegi and D. Holt, *A systematic approach to automatic edit and imputation*, Journal of the American Statistical Association 71 (1976), pages 17 to 35. It is still the basis of most automatic editing in official statistics ([Scholtus, 2016](https://www150.statcan.gc.ca/n1/pub/12-001-x/2016001/article/14538-eng.htm)). Here it is written from its description, with the settings that suited it best (`experiments/fewest.js`).
 - Two later papers come closest to what Qidra does. In [Scholtus (2013)](https://www150.statcan.gc.ca/n1/pub/12-001-x/2013001/article/11825-eng.htm) a correct number may break a rule. In Scholtus (2016) the method counts operations, such as two numbers that were exchanged, instead of changed numbers. Qidra's operations are the slips of a person who reads ٠١٢٣ and types 0123, and a rule that stays broken becomes a question for a team.
 - Undoing a simple typing error so that a balance holds again: [Scholtus (2009)](https://www.cbs.nl/nl-nl/achtergrond/2009/48/automatic-correction-of-simple-typing-errors-in-numerical-data-with-balance-edits), now `correct_typos` in the R package [`deductive`](https://search.r-project.org/CRAN/refmans/deductive/html/correct_typos.html). It needs balances that hold exactly, up to rounding, and most rules of a kitchen hold only roughly. The [full report](../experiments/compare.txt) has it too.
+- Banks met the same problem with cheques: the amounts of a transaction do not balance, so one of them was keyed or read wrongly. US patents [5,987,437](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5987437) and [6,125,196](https://uspto.report/patent/grant/6125196) try exchanged digits, an extra digit and digits that are often taken for one another. The second one, granted in 2000, ranks the amounts by how likely each of them is the wrong one. Nothing else that was found comes closer to the way in which Qidra weighs a slip. But a bank takes for granted that some amount is wrong. In a store the balance may be telling the truth.
+- [footcheck](https://github.com/hassaanop-commits/footcheck) checks tables that were taken from PDF files or read by a machine against their own totals. It finds the totals, points at the cell that does not fit, and names slips such as exchanged digits or digits that a machine confuses. It is a command-line tool for printed reports.
+- [CheckCell (Barowy, Gochev and Berger, 2014)](https://people.cs.umass.edu/~emery/pubs/oopsla045-barowy.pdf) is an add-in for Excel that colours the numbers with an unusual effect on the formulas. It needs formulas, and it does not say which number would fit.
 - Asking again only the answers that are probably wrong: [Usher (Chen and others, 2010)](https://tap2k.org/papers/ICDE10_conf_full_646.pdf), tested on a survey and on the intake forms of a clinic in Tanzania. It learns from earlier forms and takes a wrong value to be random. Here there are no earlier forms, only the rules of the work, and a slip has a shape.
 
 ## Finding the rules in the numbers

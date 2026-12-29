@@ -108,22 +108,26 @@ Both columns are simulated. The typist on the left makes the kinds of slip that 
 ## Limits
 
 - No real register was used, and no organisation has used the checker. The months, the losses and the tolerances of the rules are invented, and the person in the review never misreads the paper.
-- I found no measurement of how people mistype a register written in ٠١٢٣. [The copying page](https://basilfarra.github.io/Qidra/copy.html) is made to measure it, and [the plan](docs/study.md) says how. It has not been carried out. It is the next step.
+- No measurement was found of how people mistype a register written in ٠١٢٣. [The copying page](https://basilfarra.github.io/Qidra/copy.html) is made to measure it, and [the plan](docs/study.md) says how. It has not been carried out. It is the next step.
 - The machine in the test reads single, clean digits. A photographed page is harder.
 - Very small slips stay hidden. A camp typed as 296 trays instead of 295 breaks no rule.
 - A table must repeat itself somewhere. A list in which no number follows from the others cannot be checked.
 
-## What is old here, and what I did not find elsewhere
+## What is old here, and what seems to be new
 
-Checking numbers against rules is old. The usual method goes back to Fellegi and Holt (1976). Finding the rules of a spreadsheet in its numbers is known too ([Kolb and others, 2017](https://doi.org/10.1007/s10994-017-5640-x)).
+Finding a wrong number is an old problem, and Qidra stands on older work:
 
-In the work that I read, I did not find these:
+- The usual method of official statistics, which checks numbers against rules, goes back to Fellegi and Holt (1976).
+- Banks look at the shape of a possible slip when the amounts of a transaction do not balance ([a patent of 2000](https://uspto.report/patent/grant/6125196)).
+- Rules can be found in the numbers of a spreadsheet ([Kolb and others, 2017](https://doi.org/10.1007/s10994-017-5640-x)), and tools such as [footcheck](https://github.com/hassaanop-commits/footcheck) check tables from PDF files against their own totals.
 
-- telling a typing mistake from a real loss by the shape of the digits, so that the loss becomes a question for a team
+Qidra starts from another question: is a number wrong, or is something missing? A search in December 2026 did not find these elsewhere, which does not mean that nobody has done them:
+
+- a test of how well the two can be told apart, and a question for a team when no slip fits
 - the slips between a paper in ٠١٢٣ and a file in 0123
 - a test of which numbers a paper form has to keep because they catch mistakes
 
-[Related work](docs/related.md) says what each paper did and where Qidra differs.
+[Related work](docs/related.md) says what each of them did and where Qidra differs.
 
 ## Where it comes from
 
