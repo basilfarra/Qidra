@@ -4,10 +4,12 @@
 
 **Which line should I read again?**
 
-Qidra checks a register that was copied from paper into a file. It names the number that was probably typed wrongly, and it asks about a difference that no typing mistake explains. It never sees the paper.
+Qidra simulates the daily data work that I did in a relief kitchen: paper records are typed into a file, compared with the plan, and checked before the report goes out. The kitchen, its numbers and its losses are invented. Nothing here is a report about the place where I worked.
 
+The checker in it names the number that was probably typed wrongly, and it asks about a difference that no typing mistake explains. It never sees the paper, and it also works on other registers that were copied by hand.
+
+- **[Open the simulator](https://basilfarra.github.io/Qidra/)**: a month in the invented kitchen
 - **[Check your own register](https://basilfarra.github.io/Qidra/own.html)**: copy a table from Excel and paste it
-- **[Open the simulator](https://basilfarra.github.io/Qidra/)**: a month in an invented relief kitchen
 
 There is nothing to install, and what you paste stays on your computer. The pages speak English and Arabic. To use them without internet, download the folder and open `own.html` or `index.html`.
 
@@ -133,7 +135,7 @@ Qidra starts from another question: is a number wrong, or is something missing? 
 
 The question is older than the kitchen. In 2016, as an intern at the Municipality of Khan Younis, I validated and synchronised data between MySQL and Oracle: two records of the same thing that had to agree. Two other projects of mine ask it of other records: a [complaints register](https://github.com/basilfarra/CFM-Data-Quality-Tracker) that is checked against its own dates and rules, and [ScholarForge](https://github.com/basilfarra/Scholar-Forge), which checks that the evidence for an application can be found in the CV.
 
-Qidra was built after both jobs and was never used in either place. It contains none of their files, forms, records or names. Only the size of the kitchen follows my experience, and nothing here is a report about that kitchen.
+Qidra was built after both jobs and was never used in either place. It contains none of their files, forms, records or names. Only the way of working and the size of the kitchen follow my experience.
 
 Qidra is a Palestinian rice dish, named after the pot it is cooked in. With other vowels the same letters mean "ability".
 
