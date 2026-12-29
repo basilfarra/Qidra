@@ -256,13 +256,17 @@
     history.replaceState(null, "", "#" + lang);
     drawWords();
   });
-  $("check").addEventListener("click", start);
+  $("check").addEventListener("click", () => {
+    $("invented").hidden = true;
+    start();
+  });
   $("script").addEventListener("change", () => table && look());
   $("example").addEventListener("click", () => {
     const day = (n) => `${n + 1}/11`;
     $("text").value = [t.own.headings, ...EXAMPLE.map((row, n) => [day(n), ...row])]
       .map((row) => row.join("\t"))
       .join("\n");
+    $("invented").hidden = false;
     start();
   });
   drawWords();
